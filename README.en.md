@@ -6,7 +6,7 @@
 
 [中文](README.md) · **English**
 
-[**Download Windows x64 · v0.9.2**](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2) · [Watch the demo](https://harryopo.github.io/tdsf-terminal-agent/en/#demo) · [Run from source](#development)
+[**Download Windows x64 · v0.9.2**](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2) · [Watch the demo](#demo-video) · [Run from source](#development)
 
 [![Main branch CI](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml?query=branch%3Amain)
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-555)](LICENSE)
@@ -22,6 +22,12 @@
 **Installer · Windows x64 v0.9.2** includes local, WSL and SSH workspaces, basic agent workflows, and a compact offline knowledge library. This is a pre-stable release. The release notes list the shipped changes and the SHA-256 checksum. [Release notes](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2) · [Installation](#installation-windows-x64)
 
 **Source · GitHub main** is the basis for the operations, approval, and teaching features described below. The changelog tracks subsequent fixes and feature changes. [Unreleased changes](CHANGELOG.md#unreleased) · [Report an issue](https://github.com/harryopo/tdsf-terminal-agent/issues)
+
+## Demo video
+
+https://github.com/user-attachments/assets/098ef676-e903-4aeb-a0f9-24dfb33f9f5e
+
+[Watch the full-resolution video](https://harryopo.github.io/tdsf-terminal-agent/assets/video/demo.mp4)
 
 ## Contents
 
