@@ -1,48 +1,27 @@
 <div align="center">
 
-<img src="assets/logo.svg" width="104" alt="TDSF Terminal Agent logo" />
-
 # TDSF Terminal Agent
 
-**A terminal-first Linux operations workbench where the AI agent works inside your real shell — visibly, step by step.**
+**An AI terminal workbench for Linux operations and hands-on learning**
 
 [中文](README.md) · **English**
 
-[Website](https://harryopo.github.io/tdsf-terminal-agent/) · [Install](#installation-windows-x64) · [Capabilities](#core-capabilities) · [Tools](#tool-catalog-25) · [Architecture](#architecture) · [Development](#development)
+[**Download Windows x64 · v0.9.2**](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2) · [Watch the demo](https://harryopo.github.io/tdsf-terminal-agent/en/#demo) · [Run from source](#development)
 
-[![Windows download](https://img.shields.io/github/v/release/harryopo/tdsf-terminal-agent?label=Windows%20x64&color=7c3aed)](https://github.com/harryopo/tdsf-terminal-agent/releases/latest)
-[![CI](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml)
-[![Stars](https://img.shields.io/github/stars/harryopo/tdsf-terminal-agent?style=flat&color=eab308)](https://github.com/harryopo/tdsf-terminal-agent/stargazers)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-![Desktop](https://img.shields.io/badge/desktop-Tauri%202%20%2B%20Rust-000)
-![Frontend](https://img.shields.io/badge/frontend-React%2019%20%2B%20TypeScript-149ECA)
-![Runtime](https://img.shields.io/badge/agent%20runtime-Python%20sidecar%20(Strands)-3776AB)
+[![Main branch CI](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml?query=branch%3Amain)
+[![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-555)](LICENSE)
+
+<img src="assets/tdsf-readme-hero.jpg" width="100%" alt="TDSF Terminal Agent showing a Linux terminal, the SSH file tree, and the agent panel" />
+
+<sub>Screenshot from a development build</sub>
 
 </div>
 
-<p align="center">
-  <a href="https://github.com/harryopo/tdsf-terminal-agent/releases/latest"><strong>Download for Windows</strong></a> ·
-  <a href="https://harryopo.github.io/tdsf-terminal-agent/#demo">Watch the real demo</a> ·
-  <a href="https://github.com/harryopo/tdsf-terminal-agent/issues">Report an issue</a>
-</p>
+## Download and source
 
-> This is a **pre-stable 0.x release; installers are Windows x64 only**. Start in a test environment. The installer is not yet Authenticode-signed; see [installation](#installation-windows-x64) for checksum verification.
+**Installer · Windows x64 v0.9.2** includes local, WSL and SSH workspaces, basic agent workflows, and a compact offline knowledge library. This is a pre-stable release. The release notes list the shipped changes and the SHA-256 checksum. [Release notes](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2) · [Installation](#installation-windows-x64)
 
-| Real operations | Controlled collaboration | Learn by doing |
-|---|---|---|
-| Local / WSL / SSH workspaces, SFTP browsing and editing | Visible-terminal or background execution, real output, risk levels and approval cards | One command card per step, predicted output and result-based explanations |
-| Directory following, drag-and-drop uploads, service and network inspection | Expandable reasoning, task progress and evidence | Terminal translation, command prediction, skills and local knowledge retrieval |
-
----
-
-<a href="https://harryopo.github.io/tdsf-terminal-agent/#demo">
-  <img src="website/assets/video/poster.png" alt="TDSF Terminal Agent demo poster" width="100%" />
-</a>
-
-The demo shows: connecting an SSH workspace, the agent typing a command into the real terminal character by character, an approval card gating the write, and remote output flowing back into the tool card.
-▶ Full video in the [demo section of the promo page](https://harryopo.github.io/tdsf-terminal-agent/#demo).
-
----
+**Source · GitHub main** is the basis for the operations, approval, and teaching features described below. The changelog tracks subsequent fixes and feature changes. [Unreleased changes](CHANGELOG.md#unreleased) · [Report an issue](https://github.com/harryopo/tdsf-terminal-agent/issues)
 
 ## Contents
 
@@ -57,21 +36,17 @@ The demo shows: connecting an SSH workspace, the agent typing a command into the
 - [Development](#development)
 - [Repository layout](#repository-layout)
 - [Privacy and data](#privacy-and-data)
-- [Star history](#star-history)
 - [License and origin](#license-and-origin)
 
 ---
 
 ## What it is
 
-TDSF Terminal Agent is a desktop terminal workbench — local PTY, WSL and SSH sessions, an editor and a file tree — with **an AI operations agent wired into the execution path**, not a chat panel bolted onto a terminal.
+TDSF brings the Linux terminal, file tree, editor, and operations agent into one workspace. Ask the agent to explain an error, troubleshoot a service, or guide you through a command one step at a time with actual terminal output.
 
-It is built on top of an open-source terminal project and extended with **SSH server management**, a **visible-execution agent runtime**, and a **single-step teaching workflow** for Linux operations.
-
-Two properties separate it from "AI in a sidebar":
-
-1. **Commands are typed into the shell you can see.** In visible-terminal mode a command is written into a live local PTY or SSH session at a human pace, character by character, echoed in blue at the prompt, and the real output is correlated back into the tool card. Press any key and control is handed straight back to you.
-2. **Every action crosses a real safety boundary.** Command-impact classification, a hard denylist floor, human approval with per-session FIFO ordering, and exit codes reported as they are — so "the agent said it succeeded" is never taken on faith.
+| Work in context | Review execution | Learn by doing |
+| --- | --- | --- |
+| Connect a local, WSL, or SSH session and browse or edit files | See the command in the terminal, decide whether to approve requests, and inspect the output | Run one command card at a time, then explore the result |
 
 ## Core capabilities
 
@@ -197,11 +172,11 @@ From **0.9.0** an installed release discovers new versions on its own:
 
 ## Development
 
-**Requirements**: Node.js ≥ 20, pnpm ≥ 9, Rust stable, Python ≥ 3.11 (the sidecar environment is constrained by `src-tauri/sidecar/pyproject.toml`; the agent runtime version is pinned in `src-tauri/sidecar/STRANDS_RUNTIME_VERSION`)
+The development setup uses Node.js 24, as in CI, and the pinned pnpm 11.24.0. Use Rust 1.90 or later and Python 3.11 or later. The sidecar Python range is in `src-tauri/sidecar/pyproject.toml` and the agent runtime pin is in `src-tauri/sidecar/STRANDS_RUNTIME_VERSION`.
 
 ```bash
-pnpm install              # frontend dependencies
-pnpm tauri:dev            # launch the development build (first compile: 2–5 min)
+pnpm install --frozen-lockfile
+pnpm tauri:dev
 ```
 
 On Windows you can also double-click `启动.bat` in the repository root. The development build uses a different application identifier and data directory, so it never overwrites released settings or sessions.
@@ -231,7 +206,7 @@ src-tauri/
   tauri.*.conf.json release / dev / per-platform configuration
 scripts/            build and data-generation scripts; probe/ holds the real-window gates
 website/            promo page (deployed to GitHub Pages)
-assets/             logo sources
+assets/             logo sources and the README screenshot banner
 .github/workflows/  CI (frontend / Python / Rust on three platforms) · release · Pages
 ```
 
@@ -259,13 +234,6 @@ Conversations, workspace configuration and the knowledge base stay in the local 
 
 Uninstalling does not delete workspaces, skills or application data you created; remove those directories and saved credentials manually when a complete local reset is required.
 
-## Star history
-
-[![TDSF Terminal Agent star history](assets/star-history.svg)](https://www.star-history.com/#harryopo/tdsf-terminal-agent&Date)
-
-A snapshot of dates for existing stars from the GitHub API, observed on **2026-09-30 (UTC)**: **39** stars. It excludes removed stars and is not a live net-growth chart. [See current stargazers](https://github.com/harryopo/tdsf-terminal-agent/stargazers). If the project helps you, consider a star; reproducible issue reports are equally welcome.
-
 ## License and origin
 
-- Original contributions in this project: **Apache-2.0** — see [LICENSE](LICENSE).
-- Built on top of an open-source terminal project (Apache-2.0) and extended with SSH server management, the visible-execution agent runtime and the Linux teaching workflow.
+TDSF builds on the open-source Terax AI v0.8.6 terminal and adds SSH workspaces, an operations agent with visible execution, and a Linux teaching workflow. The project is licensed under Apache-2.0. [Terax AI v0.8.6](https://github.com/crynta/terax-ai/tree/v0.8.6) · [NOTICE](NOTICE) · [LICENSE](LICENSE)

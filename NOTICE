@@ -1,0 +1,10 @@
+TDSF Terminal Agent
+
+This project includes software derived from Terax AI v0.8.6
+(https://github.com/crynta/terax-ai/tree/v0.8.6).
+Copyright 2026 Crynta. The upstream software is licensed under the Apache
+License, Version 2.0. The license text is provided in LICENSE.
+
+TDSF contributors modified the inherited terminal and PTY integration
+and added SSH workspace management, an operations Agent, and a Linux
+teaching workflow.
