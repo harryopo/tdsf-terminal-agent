@@ -5,6 +5,10 @@ stable release.
 
 ## Unreleased
 
+- The Chinese and English READMEs show the development screenshot and link
+  directly to the Windows x64 v0.9.2 release. Upstream attribution is in [NOTICE](NOTICE).
+- Updated frontend and Tauri dependencies, including the follow-up fix for the
+  Minimatch development dependency. [#64](https://github.com/harryopo/tdsf-terminal-agent/pull/64) · [#65](https://github.com/harryopo/tdsf-terminal-agent/pull/65)
 - Remote file overwrites now require approval in both Auto and Confirm modes, while
   retaining backup, version-hash checks and post-write verification.
 - Python risk classification recognises qualified built-ins, imported aliases and

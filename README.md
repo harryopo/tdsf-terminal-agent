@@ -1,48 +1,27 @@
 <div align="center">
 
-<img src="assets/logo.svg" width="104" alt="TDSF Terminal Agent logo" />
-
 # TDSF Terminal Agent
 
-**终端优先的 Linux 运维工作台 —— AI Agent 直接在你的真实 shell 里干活，每一步都看得见。**
+**面向 Linux 运维与实训的 AI 终端工作台**
 
 **中文** · [English](README.en.md)
 
-[宣传页](https://harryopo.github.io/tdsf-terminal-agent/) · [下载与安装](#安装windows-x64) · [核心能力](#核心能力) · [工具清单](#工具清单25-个) · [架构](#架构) · [开发指南](#开发指南)
+[**下载 Windows x64 · v0.9.2**](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2) · [观看实机演示](https://harryopo.github.io/tdsf-terminal-agent/#demo) · [从源码运行](#开发指南)
 
-[![Windows 下载](https://img.shields.io/github/v/release/harryopo/tdsf-terminal-agent?label=Windows%20x64&color=7c3aed)](https://github.com/harryopo/tdsf-terminal-agent/releases/latest)
-[![CI](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml)
-[![Stars](https://img.shields.io/github/stars/harryopo/tdsf-terminal-agent?style=flat&color=eab308)](https://github.com/harryopo/tdsf-terminal-agent/stargazers)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-![Desktop](https://img.shields.io/badge/desktop-Tauri%202%20%2B%20Rust-000)
-![Frontend](https://img.shields.io/badge/frontend-React%2019%20%2B%20TypeScript-149ECA)
-![Runtime](https://img.shields.io/badge/agent%20runtime-Python%20sidecar%20(Strands)-3776AB)
+[![主线 CI](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml?query=branch%3Amain)
+[![Apache 2.0 许可](https://img.shields.io/badge/license-Apache--2.0-555)](LICENSE)
+
+<img src="assets/tdsf-readme-hero.jpg" width="100%" alt="TDSF Terminal Agent 实机界面，展示 Linux 终端、SSH 文件树和 Agent 面板" />
+
+<sub>开发版实机截图</sub>
 
 </div>
 
-<p align="center">
-  <a href="https://github.com/harryopo/tdsf-terminal-agent/releases/latest"><strong>下载 Windows 安装包</strong></a> ·
-  <a href="https://harryopo.github.io/tdsf-terminal-agent/#demo">观看真实演示</a> ·
-  <a href="https://github.com/harryopo/tdsf-terminal-agent/issues">反馈问题</a>
-</p>
+## 下载与源码
 
-> 当前发布为 **0.x 预稳定版，仅提供 Windows x64 安装包**。请先在测试环境使用；安装包尚未进行 Authenticode 发布者签名，校验方式见[安装说明](#安装windows-x64)。
+**安装版 · Windows x64 v0.9.2** 提供本地、WSL 和 SSH 工作区、基础 Agent 工作流及精简离线知识库。这是预稳定版，版本内容和 SHA-256 见发布说明。 [发布说明](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2) · [安装步骤](#安装windows-x64)
 
-| 运维现场 | 可控协作 | 边做边学 |
-|---|---|---|
-| 本地 / WSL / SSH 工作区，SFTP 文件浏览与编辑 | 可见终端或后台执行，真实回显、风险分级与审批卡 | 一步一张命令卡，预测回显、实际结果与后续讲解 |
-| 目录跟随、拖拽上传、服务与网络巡检 | 深度思考展开、任务进度与折叠工具卡 | 终端翻译、命令预测、Skill 与本地知识检索 |
-
----
-
-<a href="https://harryopo.github.io/tdsf-terminal-agent/#demo">
-  <img src="website/assets/video/poster.png" alt="TDSF Terminal Agent 演示封面" width="100%" />
-</a>
-
-演示内容：接入 SSH 工作区 → Agent 把命令逐字符敲进真实终端 → 写操作被审批卡拦下等人确认 → 远端输出回流到工具卡。
-▶ 完整视频在[宣传页的 Demo 区块](https://harryopo.github.io/tdsf-terminal-agent/#demo)。
-
----
+**源码 · GitHub main** 下文介绍主线源码的运维、审批和教学能力。主线中的后续安全修复与功能变化见更新记录。 [未发布变更](CHANGELOG.md#unreleased) · [反馈问题](https://github.com/harryopo/tdsf-terminal-agent/issues)
 
 ## 目录
 
@@ -57,21 +36,17 @@
 - [开发指南](#开发指南)
 - [仓库结构](#仓库结构)
 - [隐私与数据](#隐私与数据)
-- [Star 趋势](#star-趋势)
 - [许可与来源](#许可与来源)
 
 ---
 
 ## 这是什么
 
-TDSF Terminal Agent 是一款桌面终端工作台：本地 PTY、WSL、SSH 会话、编辑器、文件树，加上一个**接进执行链路的 AI 运维 Agent** —— 不是"终端旁边挂一个聊天框"。
+TDSF 将 Linux 终端、文件树、编辑器和运维 Agent 放进同一个工作区。你可以让 Agent 解释报错、协助排查服务，也可以在教学模式中逐条运行命令，从实际输出理解下一步。
 
-项目在开源终端项目的架构基础之上开发完善，新增了三块能力：**SSH 服务器管理**、**可见执行的 Agent 运行时**、面向 Linux 运维教学的**单步确认流程**。
-
-它和"侧边栏 AI"的区别在于两件事：
-
-1. **命令真的敲进你看得见的那个 shell。** 可见终端模式下，命令按人的节奏逐字符写入本地 PTY 或 SSH 会话，在命令行处以蓝色回显，执行结果从终端回流到工具卡片。你敲下任意键，控制权立刻回到你手里。
-2. **每个动作都要过一道真实的安全边界。** 命令影响分级、灾难性操作硬拦截、人工审批（同会话先进先出）、退出码如实上报 —— "Agent 说它成功了"不会被当成事实。
+| 操作现场 | 执行与审批 | 运维实训 |
+| --- | --- | --- |
+| 连接本地、WSL 或 SSH 会话，浏览和编辑文件 | 查看送入终端的命令，在审批卡上决定是否批准，并核对实际回显 | 每步运行一张命令卡，结合本步结果继续学习 |
 
 ## 核心能力
 
@@ -201,11 +176,11 @@ Python sidecar   （Strands Agent · 工具注册表 · 审批 · 知识检索 �
 
 ## 开发指南
 
-**环境要求**：Node.js ≥ 20、pnpm ≥ 9、Rust stable、Python ≥ 3.11（sidecar 的虚拟环境版本由 `src-tauri/sidecar/pyproject.toml` 约束，Agent 运行时版本钉在 `src-tauri/sidecar/STRANDS_RUNTIME_VERSION`）
+开发环境使用与 CI 一致的 Node.js 24 和仓库锁定的 pnpm 11.24.0。Rust 最低 1.90，Python 最低 3.11。Sidecar 的 Python 版本范围见 `src-tauri/sidecar/pyproject.toml`，Agent 运行时版本见 `src-tauri/sidecar/STRANDS_RUNTIME_VERSION`。
 
 ```bash
-pnpm install              # 前端依赖
-pnpm tauri:dev            # 启动开发版桌面应用（首次编译 2–5 分钟）
+pnpm install --frozen-lockfile
+pnpm tauri:dev
 ```
 
 Windows 下也可以直接双击仓库根目录的 `启动.bat`。开发版与正式版使用不同的应用标识与数据目录，互不覆盖。
@@ -247,7 +222,7 @@ src-tauri/
   tauri.*.conf.json 正式 / 开发 / 各平台配置
 scripts/            构建与资源生成脚本；probe/ 下是真机门禁
 website/            宣传页（部署到 GitHub Pages）
-assets/             logo 源文件
+assets/             Logo 与 README 实机横幅
 .github/workflows/  CI（前端 / Python / Rust 三平台） · 发布 · Pages
 ```
 
@@ -259,17 +234,6 @@ assets/             logo 源文件
 
 卸载不会自动删除你创建的工作区、技能与应用数据；需要彻底清理时请手动删除对应目录与保存在系统里的凭据。
 
-## Star 趋势
-
-<a href="https://www.star-history.com/?repos=harryopo%2Ftdsf-terminal-agent&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=harryopo/tdsf-terminal-agent&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=harryopo/tdsf-terminal-agent&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=harryopo/tdsf-terminal-agent&type=date&legend=top-left" />
- </picture>
-</a>
-
 ## 许可与来源
 
-- 本项目原创部分以 **Apache-2.0** 授权，见 [LICENSE](LICENSE)。
-- 在开源终端项目的架构基础之上开发完善（Apache-2.0），并新增 SSH 服务器管理、终端翻译、可见执行的 Agent 运行时与 Linux 教学流程等多种运维实用功能。
+本项目在开源终端项目的架构基础之上开发完善。上游为 Terax AI v0.8.6，TDSF 增加了 SSH 工作区、可见执行的运维 Agent 与 Linux 教学流程。项目采用 Apache-2.0。 [Terax AI v0.8.6](https://github.com/crynta/terax-ai/tree/v0.8.6) · [NOTICE](NOTICE) · [LICENSE](LICENSE)
