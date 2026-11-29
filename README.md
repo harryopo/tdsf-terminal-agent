@@ -6,7 +6,7 @@
 
 **中文** · [English](README.en.md)
 
-[**下载 Windows x64 · v0.9.2**](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2) · [观看实机演示](https://harryopo.github.io/tdsf-terminal-agent/#demo) · [从源码运行](#开发指南)
+[**下载 Windows x64 · v0.9.2**](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2) · [观看实机演示](#实机演示) · [从源码运行](#开发指南)
 
 [![主线 CI](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml?query=branch%3Amain)
 [![Apache 2.0 许可](https://img.shields.io/badge/license-Apache--2.0-555)](LICENSE)
@@ -22,6 +22,12 @@
 **安装版 · Windows x64 v0.9.2** 提供本地、WSL 和 SSH 工作区、基础 Agent 工作流及精简离线知识库。这是预稳定版，版本内容和 SHA-256 见发布说明。 [发布说明](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2) · [安装步骤](#安装windows-x64)
 
 **源码 · GitHub main** 下文介绍主线源码的运维、审批和教学能力。主线中的后续安全修复与功能变化见更新记录。 [未发布变更](CHANGELOG.md#unreleased) · [反馈问题](https://github.com/harryopo/tdsf-terminal-agent/issues)
+
+## 实机演示
+
+[![播放 TDSF Terminal Agent 实机演示](website/assets/video/poster.png)](https://harryopo.github.io/tdsf-terminal-agent/#demo)
+
+[观看高清原片](https://harryopo.github.io/tdsf-terminal-agent/assets/video/demo.mp4)
 
 ## 目录
 
