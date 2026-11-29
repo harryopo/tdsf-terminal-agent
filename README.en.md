@@ -25,7 +25,7 @@
 
 ## Demo video
 
-[![Play the TDSF Terminal Agent demo](website/assets/video/poster.png)](https://harryopo.github.io/tdsf-terminal-agent/en/#demo)
+https://github.com/user-attachments/assets/098ef676-e903-4aeb-a0f9-24dfb33f9f5e
 
 [Watch the full-resolution video](https://harryopo.github.io/tdsf-terminal-agent/assets/video/demo.mp4)
 

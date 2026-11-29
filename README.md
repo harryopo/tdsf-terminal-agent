@@ -25,7 +25,7 @@
 
 ## 实机演示
 
-[![播放 TDSF Terminal Agent 实机演示](website/assets/video/poster.png)](https://harryopo.github.io/tdsf-terminal-agent/#demo)
+https://github.com/user-attachments/assets/098ef676-e903-4aeb-a0f9-24dfb33f9f5e
 
 [观看高清原片](https://harryopo.github.io/tdsf-terminal-agent/assets/video/demo.mp4)
 
