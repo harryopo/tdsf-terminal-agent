@@ -8,7 +8,7 @@
  *   4. initLaunchDir() 解析启动目录
  *   5. render <App />（应用主壳 = src/app/App.tsx）
  *
- * TDSF：fontsource 字体 + Monaco Editor 本地加载（国内网络不走 CDN）
+ * TDSF：同源字体 + Monaco Editor 本地加载（国内网络不走 CDN）
  *
  * TDSF 永久修复 (2026-08-09): 窗口可见性不再由前端 JS 控制。
  * 上游用 visible:false + setTimeout(show) 来避免 borderless 透明窗口的闪烁，
@@ -27,12 +27,6 @@ import { ErrorBoundary } from "./components/ErrorBoundary";
 import { initLaunchDir } from "./lib/launchDir";
 import { USE_CUSTOM_WINDOW_CONTROLS } from "./lib/platform";
 import { startSshBootReap } from "./modules/ssh-explorer/lib/sshGenerationReap";
-
-// TDSF: fontsource 字体 (Inter Variable + JetBrains Mono)
-import "@fontsource-variable/inter";
-import "@fontsource/jetbrains-mono/400.css";
-import "@fontsource/jetbrains-mono/500.css";
-import "@fontsource/jetbrains-mono/700.css";
 
 if (USE_CUSTOM_WINDOW_CONTROLS) {
   document.documentElement.dataset.chrome = "borderless";
