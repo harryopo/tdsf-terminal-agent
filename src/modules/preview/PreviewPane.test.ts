@@ -1,59 +1,65 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { createElement } from "react";
+import { describe, expect, it, vi } from "vitest";
 
-/**
- * Source-level regression test for the preview iframe's security attributes.
- * Rendering this component for real requires jsdom + a working
- * useImperativeHandle stub; for a focused security check we just verify the
- * static JSX still carries the sandbox/referrerPolicy attributes — if a
- * future change silently removes them, this test fails.
- */
+import { PreviewAddressBar } from "./PreviewAddressBar";
+import { PreviewPane } from "./PreviewPane";
+import { normalizePreviewUrl } from "./previewUrl";
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const src = readFileSync(path.join(here, "PreviewPane.tsx"), "utf8");
-const iframeMatch = src.match(/<iframe[\s\S]*?\/>/);
-// Strip JSX comments (`// …` inside `{…}` and `{/* … */}` blocks) so the
-// assertions only see actual attribute syntax — the source explains in a
-// comment why `allow-top-navigation` is intentionally omitted, which we
-// don't want to match.
-const iframeJsx = (iframeMatch?.[0] ?? "")
-  .replace(/\/\*[\s\S]*?\*\//g, "")
-  .replace(/\/\/[^\n]*/g, "");
-
-describe("PreviewPane iframe sandbox", () => {
-  it("declares an iframe in the source", () => {
-    expect(iframeJsx).not.toBe("");
+describe("embedded preview addresses", () => {
+  it("normalizes loopback and website addresses", () => {
+    const origin = "http://tauri.localhost";
+    expect(normalizePreviewUrl("localhost:8123", origin)).toBe("http://localhost:8123/");
+    expect(normalizePreviewUrl("[::1]:8123", origin)).toBe("http://[::1]:8123/");
+    expect(normalizePreviewUrl("example.invalid/docs", origin)).toBe("https://example.invalid/docs");
   });
 
-  it("includes a sandbox attribute", () => {
-    expect(iframeJsx).toMatch(/sandbox="[^"]*"/);
-  });
-
-  it("grants allow-scripts and allow-same-origin", () => {
-    // These two are what makes a dev preview useful — strip either and dev
-    // servers stop working.
-    expect(iframeJsx).toMatch(/sandbox="[^"]*allow-scripts/);
-    expect(iframeJsx).toMatch(/sandbox="[^"]*allow-same-origin/);
-  });
-
-  it("does NOT include allow-top-navigation* tokens", () => {
-    // The whole point of sandboxing here: forbid the iframe from navigating
-    // the parent Tauri webview to an attacker origin (which would expose
-    // window.__TAURI__). Top-nav permissions must never be added.
-    expect(iframeJsx).not.toMatch(/allow-top-navigation/);
-  });
-
-  it("does NOT include allow-popups-without-allow-popups-to-escape-sandbox combo", () => {
-    // If popups are allowed, they MUST escape the sandbox cleanly — otherwise
-    // a popup window inherits sandbox flags and we get hard-to-debug behavior.
-    if (/allow-popups\b/.test(iframeJsx)) {
-      expect(iframeJsx).toMatch(/allow-popups-to-escape-sandbox/);
+  it("rejects unsupported addresses and the app origin", () => {
+    const origin = "http://localhost:5173";
+    for (const address of [
+      "mailto:hello@example.invalid",
+      "data:text/plain,example",
+      "http://localhost:5173/preview",
+      "https://tauri.localhost./",
+      "https://fixture@example.invalid/",
+    ]) {
+      expect(normalizePreviewUrl(address, origin)).toBeNull();
     }
   });
 
-  it("sets referrerPolicy to no-referrer", () => {
-    expect(iframeJsx).toMatch(/referrerPolicy="no-referrer"/);
+  it("renders a supported URL with restricted iframe permissions", () => {
+    render(createElement(PreviewPane, {
+      url: "https://example.invalid/",
+      visible: true,
+      onUrlChange: vi.fn(),
+    }));
+    const iframe = screen.getByTitle("Preview");
+    expect(iframe.getAttribute("src")).toBe("https://example.invalid/");
+    expect(iframe.getAttribute("sandbox")).toBe("allow-scripts allow-forms");
+    expect(iframe.getAttribute("allow")).toBe("fullscreen");
+    expect(iframe.getAttribute("referrerpolicy")).toBe("no-referrer");
+  });
+
+  it("does not render or open a stored unsupported address", () => {
+    render(createElement(PreviewPane, {
+      url: "mailto:hello@example.invalid",
+      visible: true,
+      onUrlChange: vi.fn(),
+    }));
+    expect(screen.queryByTitle("Preview")).toBeNull();
+    expect(screen.getByTitle("Open in system browser")).toHaveProperty("disabled", true);
+    expect(screen.getByRole("status")).toBeTruthy();
+  });
+
+  it("validates the address bar before navigation", () => {
+    const onSubmit = vi.fn();
+    render(createElement(PreviewAddressBar, { url: "", onSubmit, onReload: vi.fn() }));
+    const input = screen.getByPlaceholderText("http://localhost:3000");
+    fireEvent.change(input, { target: { value: "mailto:hello@example.invalid" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onSubmit).not.toHaveBeenCalled();
+    fireEvent.change(input, { target: { value: "localhost:8123" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onSubmit).toHaveBeenCalledWith("http://localhost:8123/");
   });
 });

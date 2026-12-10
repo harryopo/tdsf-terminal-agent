@@ -51,6 +51,7 @@ import {
 } from "@/modules/header";
 import { setLspNavigator } from "@/modules/lsp";
 import type { PreviewPaneHandle } from "@/modules/preview";
+import { normalizePreviewUrl } from "@/modules/preview/previewUrl";
 import { openSettingsWindow } from "@/modules/settings/openSettingsWindow";
 import { usePreferencesStore } from "@/modules/settings/preferences";
 import {
@@ -1708,7 +1709,12 @@ export default function App() {
 
   const openPreviewTab = useCallback(
     (url: string) => {
-      const id = newPreviewTab(url);
+      const safeUrl = normalizePreviewUrl(url, window.location.origin);
+      if (url && !safeUrl) {
+        toast.error("该地址不可用于网页预览。");
+        return null;
+      }
+      const id = newPreviewTab(safeUrl ?? "");
       // Focus the address bar if the URL is empty so the user can type.
       if (!url) {
         setTimeout(() => previewRefs.current.get(id)?.focusAddressBar(), 0);
