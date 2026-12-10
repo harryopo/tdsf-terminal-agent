@@ -20,6 +20,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { normalizePreviewUrl } from "./previewUrl";
 
 type PortPreset = {
   port: number;
@@ -83,11 +84,12 @@ export const PreviewAddressBar = forwardRef<PreviewAddressBarHandle, Props>(
 
     const [notice, setNotice] = useState<string | null>(null);
     const [checkingPort, setCheckingPort] = useState<number | null>(null);
+    const safeUrl = normalizePreviewUrl(url, window.location.origin);
 
     const submit = () => {
-      const next = normalizeUrl(draft);
+      const next = normalizePreviewUrl(draft, window.location.origin);
       if (!next) {
-        setNotice("Enter a URL or pick a port preset.");
+        setNotice("请输入可预览的 HTTP 或 HTTPS 网址。");
         return;
       }
       setNotice(null);
@@ -97,8 +99,12 @@ export const PreviewAddressBar = forwardRef<PreviewAddressBarHandle, Props>(
 
     const tryPort = async (port: number) => {
       setNotice(null);
+      const url = normalizePreviewUrl(`http://localhost:${port}`, window.location.origin);
+      if (!url) {
+        setNotice("该地址不可用于网页预览。");
+        return;
+      }
       setCheckingPort(port);
-      const url = `http://localhost:${port}`;
       const ok = await probeUrl(url);
       setCheckingPort(null);
       if (!ok) {
@@ -189,11 +195,11 @@ export const PreviewAddressBar = forwardRef<PreviewAddressBarHandle, Props>(
             variant="ghost"
             size="icon"
             onClick={() => {
-              if (url) void openUrl(url).catch(console.error);
+              if (safeUrl) void openUrl(safeUrl).catch(console.error);
             }}
             title="Open in system browser"
             className="size-7 shrink-0 rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
-            disabled={!url}
+            disabled={!safeUrl}
           >
             <HugeiconsIcon
               icon={LinkSquare02Icon}
@@ -231,15 +237,4 @@ async function probeUrl(url: string): Promise<boolean> {
   } catch {
     return false;
   }
-}
-
-function normalizeUrl(raw: string): string | null {
-  const trimmed = raw.trim();
-  if (!trimmed) return null;
-  if (/^https?:\/\//i.test(trimmed)) return trimmed;
-  if (/^localhost(:|\/|$)/i.test(trimmed)) return `http://${trimmed}`;
-  if (/^\d{1,3}(\.\d{1,3}){3}(:|\/|$)/.test(trimmed))
-    return `http://${trimmed}`;
-  if (/^[\w.-]+\.[a-z]{2,}/i.test(trimmed)) return `https://${trimmed}`;
-  return trimmed;
 }

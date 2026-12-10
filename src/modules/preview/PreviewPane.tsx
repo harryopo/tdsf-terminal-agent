@@ -11,6 +11,7 @@ import {
   PreviewAddressBar,
   type PreviewAddressBarHandle,
 } from "./PreviewAddressBar";
+import { normalizePreviewUrl } from "./previewUrl";
 
 export type PreviewPaneHandle = {
   reload: () => void;
@@ -35,6 +36,7 @@ export const PreviewPane = forwardRef<PreviewPaneHandle, Props>(
     // contentWindow.location.reload() throws on cross-origin frames).
     const [nonce, setNonce] = useState(0);
     const [loaded, setLoaded] = useState(visible);
+    const safeUrl = normalizePreviewUrl(url, window.location.origin);
     const addressRef = useRef<PreviewAddressBarHandle>(null);
 
     useEffect(() => {
@@ -59,7 +61,7 @@ export const PreviewPane = forwardRef<PreviewPaneHandle, Props>(
       [url],
     );
 
-    const showXfoHint = url ? !isLocalUrl(url) : false;
+    const showXfoHint = safeUrl ? !isLocalUrl(safeUrl) : false;
 
     return (
       <div
@@ -84,34 +86,27 @@ export const PreviewPane = forwardRef<PreviewPaneHandle, Props>(
               className="shrink-0"
             />
             <span className="truncate">
-              Many public sites refuse to embed (X-Frame-Options). If the page
-              is blank, open it externally.
+              网页预览在隔离环境中打开。需要登录或弹窗的网站请使用系统浏览器。
             </span>
           </div>
         ) : null}
         <div
           className={
-            url
+            safeUrl
               ? "relative min-h-0 flex-1 bg-white"
               : "relative min-h-0 flex-1 bg-background"
           }
         >
-          {url ? (
+          {safeUrl ? (
             loaded ? (
               <iframe
-                key={`${url}#${nonce}`}
-                src={url}
+                key={`${safeUrl}#${nonce}`}
+                src={safeUrl}
                 title="Preview"
                 className="h-full w-full border-0"
-                // sandbox grants the bare minimum for a dev preview: scripts,
-                // same-origin (cookies/storage for the previewed app), forms,
-                // popups for "open in new tab". Critically OMITS
-                // `allow-top-navigation*` — without it the iframe cannot
-                // navigate the parent Tauri webview to an attacker origin,
-                // which would otherwise expose `window.__TAURI__` IPC.
-                sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"
+                sandbox="allow-scripts allow-forms"
                 referrerPolicy="no-referrer"
-                allow="clipboard-read; clipboard-write; fullscreen"
+                allow="fullscreen"
               />
             ) : (
               <SuspendedState
@@ -121,6 +116,10 @@ export const PreviewPane = forwardRef<PreviewPaneHandle, Props>(
                 }}
               />
             )
+          ) : url ? (
+            <p role="status" className="p-4 text-sm text-muted-foreground">
+              该地址不可用于网页预览。请输入 HTTP 或 HTTPS 网址。
+            </p>
           ) : (
             <EmptyState />
           )}

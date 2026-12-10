@@ -56,7 +56,7 @@ function publish(params: {
       launchCwd: null,
       home: null,
       wslDistro: null,
-      openPreviewTab: () => {},
+      openPreviewTab: () => 1,
       newAgentTab: () => ({ tabId: 0, leafId: 0 }),
       terminalRefs: {
         current: new Map(

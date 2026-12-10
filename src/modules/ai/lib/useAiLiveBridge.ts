@@ -128,7 +128,7 @@ type Params = {
   launchCwd: string | null;
   home: string | null;
   wslDistro: string | null;
-  openPreviewTab: (url: string) => void;
+  openPreviewTab: (url: string) => number | null;
   newAgentTab: (
     cwd: string | undefined,
     title: string,
@@ -484,10 +484,7 @@ export function useAiLiveBridge(params: Params) {
         const t = tabs.find((x) => x.id === activeId);
         return t?.kind === "editor" ? t.path : null;
       },
-      openPreview: (url: string) => {
-        ref.current.openPreviewTab(url);
-        return true;
-      },
+      openPreview: (url: string) => ref.current.openPreviewTab(url) !== null,
       spawnManagedAgent: (prompt: string, sessionId: string) => {
         const trimmed = prompt.trim();
         if (!trimmed) return null;
