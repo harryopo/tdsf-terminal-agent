@@ -16,6 +16,10 @@ const sources = [
   },
 ];
 
+function readLicense(path: string): string {
+  return readFileSync(path, "utf8").replace(/\r\n/g, "\n");
+}
+
 it("serves the pinned font subsets and their licenses from the app origin", () => {
   const stylesheet = readFileSync("src/styles/fonts.css", "utf8");
   const served = new Set(
@@ -24,16 +28,13 @@ it("serves the pinned font subsets and their licenses from the app origin", () =
   const expected = new Set<string>();
   for (const { pkg, styles, notice } of sources) {
     const installed = join("node_modules", pkg);
-    expect(readFileSync(join("public/fonts", notice), "utf8")).toBe(
-      readFileSync(join(installed, "LICENSE"), "utf8"),
-    );
+    expect(readLicense(join("public/fonts", notice))).toBe(readLicense(join(installed, "LICENSE")));
     for (const path of styles) {
       const css = readFileSync(join(installed, path), "utf8");
       for (const [, name] of css.matchAll(/url\(\.\/files\/([\w-]+\.woff2)\)/g)) {
         expected.add(name);
-        expect(readFileSync(join("public/fonts", name))).toEqual(
-          readFileSync(join(installed, "files", name)),
-        );
+        const bundled = readFileSync(join("public/fonts", name));
+        expect(bundled.equals(readFileSync(join(installed, "files", name))), name).toBe(true);
       }
     }
   }
