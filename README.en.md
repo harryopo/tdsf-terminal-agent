@@ -6,7 +6,7 @@
 
 [中文](README.md) · **English**
 
-[**Download Windows x64 · v0.9.2**](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2) · [Watch the demo](#demo-video) · [Run from source](#development)
+[**Download Windows x64 · 1.0.3 RC3 preview**](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3) · [Watch the demo](#demo-video) · [Run from source](#development)
 
 [![Main branch CI](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml?query=branch%3Amain)
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-555)](LICENSE)
@@ -17,11 +17,29 @@
 
 </div>
 
+## Major update · TDSF 1.0.3 RC3
+
+**Thank you for waiting.** We took the time to work through the moments that matter in a Linux lab. What happens when you mistype a command, switch terminals during an approval, or need to explain a failed service using its actual output?
+
+**[Download the Windows x64 preview](https://github.com/harryopo/tdsf-terminal-agent/releases/download/windows-1.0.3-rc.3/TDSF-Terminal-Agent_1.0.3-rc.3_x64-setup.exe)** · [Release notes and SHA-256](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3) · [Watch the demo](#demo-video)
+
+| In the lab | What to try in RC3 |
+| --- | --- |
+| Writing commands | Browse suggestions for the current fragment. Click a correction to edit the command, then decide when to run it. |
+| Diagnosing a service | Search local references and use 10 built-in skills, including journal triage and disk space versus inode checks. |
+| Learning by doing | Run one teaching card at a time and discuss the result. Check the terminal when a command outcome is uncertain. |
+| Switching terminals | Review approvals and output in the originating session. Inspect evidence in chat and token usage trends in Settings. |
+| Reading unfamiliar output | Look up text locally first. Click AI translation to send the selection to your configured model. |
+
+**Try it** on a practice machine in Teaching mode. Ask “Help me tell whether the disk is full or the filesystem has run out of inodes. Give me one step at a time and wait for the output.”
+
+> RC3 is a manual download. Save your work and verify the checksum before installing. Commands run with your account's privileges. Start in a practice environment.
+
 ## Download and source
 
-**Installer · Windows x64 v0.9.2** includes local, WSL and SSH workspaces, basic agent workflows, and a compact offline knowledge library. This is a pre-stable release. The release notes list the shipped changes and the SHA-256 checksum. [Release notes](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2) · [Installation](#installation-windows-x64)
+**Windows x64** · [1.0.3 RC3 preview](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3) · [Previous public release v0.9.2](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2) · [Installation](#installation-windows-x64)
 
-**Source · GitHub main** is the basis for the operations, approval, and teaching features described below. The changelog tracks subsequent fixes and feature changes. [Unreleased changes](CHANGELOG.md#unreleased) · [Report an issue](https://github.com/harryopo/tdsf-terminal-agent/issues)
+**Public source** · The technical overview below describes GitHub main. RC3 is a separate Windows build. GitHub's automatic source archives contain the public snapshot and cannot fully reproduce the installer. [Changelog](CHANGELOG.md#unreleased) · [Report an issue](https://github.com/harryopo/tdsf-terminal-agent/issues)
 
 ## Demo video
 
@@ -76,7 +94,7 @@ TDSF brings the Linux terminal, file tree, editor, and operations agent into one
 
 - Local PTY / WSL / SSH terminals share one xterm.js render pool; split panes; per-workspace tab sets.
 - **Command prediction**: bundled spec index, carapace parameter completion, curated Chinese tldr descriptions and the remote shell's own command set. Parameter completion is throttled, so it does not spawn a process per keystroke. Static flags work without any install; to suggest branches, files and services that actually exist **on the server**, install the completion component there once from Settings → 通用 (General) → 远端补全组件.
-- CodeMirror 6 editor with LSP and remote file editing, snippets, and selection translation that resolves against the built-in dictionaries offline — the "AI 补全释义" button is what additionally asks your configured model for a richer explanation.
+- CodeMirror 6 editor with LSP and remote file editing, snippets, and selection translation that resolves against the built-in dictionaries offline — the AI translation button is what additionally asks your configured model for a richer explanation.
 
 ### Local knowledge retrieval
 
@@ -117,7 +135,7 @@ Teaching mode is not a 26th tool: it intercepts the tools above and returns a st
 
 ## Safety boundary
 
-The latest remote-file approval, Python risk-classification and SSH forwarding-isolation fixes are not yet included in existing installers. See [unreleased changes](CHANGELOG.md#unreleased).
+The following section describes the public source. See the [RC3 release notes](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3) for changes in the preview and the [changelog](CHANGELOG.md#unreleased) for main.
 
 - **Impact levels**: current classification emits L0 / L2 / L3 / L4 (L1 is kept for compatibility); unknown commands fail closed, and compound commands are assessed segment by segment.
 - **Hard denylist**: catastrophic operations are blocked outright, with no "approve anyway" path.
@@ -154,21 +172,21 @@ Python sidecar      (Strands agent · tool registry · approvals · knowledge ·
 
 The shipping artifact is a **Windows x64 NSIS installer** (per-user install, no administrator rights required).
 
-1. Download `TDSF.Terminal.Agent_<version>_x64-setup.exe` from [Releases](https://github.com/harryopo/tdsf-terminal-agent/releases) and find its SHA-256 in the corresponding release notes.
+1. Download `TDSF-Terminal-Agent_1.0.3-rc.3_x64-setup.exe` from the [RC3 release page](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3) and find its SHA-256 in the corresponding release notes.
 2. Verify the checksum before running it:
 
    ```powershell
-   Get-FileHash '.\TDSF.Terminal.Agent_<version>_x64-setup.exe' -Algorithm SHA256
+   Get-FileHash '.\TDSF-Terminal-Agent_1.0.3-rc.3_x64-setup.exe' -Algorithm SHA256
    ```
 
 3. Run the installer. It fetches the Microsoft WebView2 bootstrapper only when WebView2 is missing.
-4. Open **Settings → Models**, add an API key for a model provider, then create a workspace (local, WSL or SSH).
+4. Open **Settings → AI Models**, add an API key for a model provider, then create a workspace (local, WSL or SSH).
 
 The installer is not Authenticode-signed yet, so SmartScreen may show an unknown-publisher warning on first run; verify the SHA-256 checksum before continuing.
 
 ## Automatic updates
 
-From **0.9.0** an installed release discovers new versions on its own:
+**RC3 is a manual download only.** The automatic update channel remains on v0.9.2. The following applies to signed updates.
 
 - One check about 8 seconds after start-up, then at most once per day. The check only retrieves the release manifest from GitHub and uploads no local data.
 - When an update exists, a chip appears in the status bar. **No modal dialog interrupts you.**
@@ -198,7 +216,7 @@ On Windows you can also double-click `启动.bat` in the repository root. The de
 | `pnpm check:release-version` | Verifies the five version declarations match |
 | `pnpm build:win` | Version check → sidecar packaging and smoke test → NSIS installer |
 
-Release flow: push a `v*` tag → CI builds the signed installer and update manifest into a **draft** release → you verify, then publish. The manifest only resolves published releases, so clients cannot see it before you click publish.
+Official updates use numeric `vX.Y.Z` tags. CI prepares the installer, update signature and manifest for review before publication. RC3 uses a separate Windows preview tag.
 
 ## Repository layout
 

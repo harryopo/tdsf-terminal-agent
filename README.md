@@ -2,12 +2,12 @@
 
 <img src="assets/tdsf-readme-hero.jpg" width="100%" alt="TDSF Terminal Agent 实机界面：Linux 终端、SSH 文件树与 Agent 面板" />
 
-<a href="https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2"><img src="https://img.shields.io/badge/Download-Windows%20x64%20v0.9.2-34D399?style=for-the-badge&logo=windows&logoColor=0B1220" alt="Download Windows x64 v0.9.2" /></a>
+<a href="https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3"><img src="https://img.shields.io/badge/Windows%20x64-1.0.3%20RC3%20Preview-34D399?style=for-the-badge&logo=windows&logoColor=0B1220" alt="Windows x64 1.0.3 RC3 预发布" /></a>
 <a href="#实机演示"><img src="https://img.shields.io/badge/Demo-2%3A54%20Video-1F6FEB?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch demo" /></a>
 <a href="https://harryopo.github.io/tdsf-terminal-agent/"><img src="https://img.shields.io/badge/Website-GitHub%20Pages-21262D?style=for-the-badge&logo=github&logoColor=white" alt="Project website" /></a>
 <a href="#开发指南"><img src="https://img.shields.io/badge/Source-Dev%20Guide-21262D?style=for-the-badge&logo=github&logoColor=white" alt="Run from source" /></a>
 
-<img src="https://img.shields.io/github/v/release/harryopo/tdsf-terminal-agent?style=flat-square&color=34D399&label=release" alt="release" />
+<img src="https://img.shields.io/github/v/release/harryopo/tdsf-terminal-agent?style=flat-square&color=34D399&label=auto%20update" alt="release" />
 <img src="https://img.shields.io/badge/Platform-Windows%20x64-1F6FEB?style=flat-square&logo=windows&logoColor=white" alt="platform Windows x64" />
 <img src="https://img.shields.io/github/license/harryopo/tdsf-terminal-agent?style=flat-square&color=238636" alt="license" />
 <img src="https://img.shields.io/github/actions/workflow/status/harryopo/tdsf-terminal-agent/ci.yml?branch=main&style=flat-square&label=CI" alt="CI" />
@@ -19,13 +19,29 @@
 
 </div>
 
-> **版本与安全边界**：当前公开发布安装版为 **v0.9.2**（本地 / WSL / SSH 基础工作流与精简离线知识库）；主线中尚未打包的终端回读、远程文件审批、Python 风险识别等改动见 [更新记录](CHANGELOG.md#unreleased)。风险识别与审批是辅助决策，**不是操作系统沙箱**，本地命令仍以当前账户权限运行。
+## 重磅更新 · TDSF 1.0.3 RC3
+
+**让大家久等了。** 从上一版到现在，我们反复打磨了一堂 Linux 实训课里最常见的几个瞬间。命令敲错了，能不能先看懂再改？切到另一个终端，刚才的审批还跟着原来的会话吗？服务启动失败，下一步讲解能不能说清依据？我们希望把这些细节做扎实，再把新版本交到大家手里。
+
+**[下载 Windows x64 预发布安装包](https://github.com/harryopo/tdsf-terminal-agent/releases/download/windows-1.0.3-rc.3/TDSF-Terminal-Agent_1.0.3-rc.3_x64-setup.exe)** · [完整更新与 SHA-256](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3) · [看实机演示](#实机演示)
+
+| 实训时遇到的问题 | RC3 可以怎么帮你 |
+| --- | --- |
+| 命令拼错，或不记得参数 | 查看片段提示和用途。用方向键挑选，点击纠错建议只回填，由你决定是否执行。 |
+| 服务没起来，日志又很长 | 结合知识库和 10 个内置 Skill，按服务、时间范围梳理日志，检查磁盘空间与 inode。 |
+| 想弄懂每一步 | 教学模式一次给一张命令卡。运行后结合真实回显继续讲解，结果不确定时可回看终端。 |
+| 同时管理多个终端 | 审批、执行与回显按会话区分。对话右下角可查看运行依据，设置页可查 Token 用量趋势。 |
+| 读不懂英文输出 | 先查离线词典，需要时点击「AI 翻译」把选区交给已配置的模型。 |
+
+**试一试**　连接练习机，选择教学模式，输入「教我判断磁盘空间不足，还是 inode 用完了。每次只给一步，等我执行后再解释。」对照两次输出，看看为什么磁盘还有空间却可能无法新建文件。
+
+> RC3 仅供手动下载，不通过自动更新推送。安装前请保存工作并核对校验值。审批和风险提示无法隔离系统权限，请先在练习环境中试用。
 
 ## 下载与源码
 
-**安装版 · Windows x64 v0.9.2** 提供本地、WSL 和 SSH 工作区、基础 Agent 工作流及精简离线知识库。这是预稳定版，版本内容和 SHA-256 见发布说明。 [发布说明](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2) · [安装步骤](#安装windows-x64)
+**Windows x64**　[1.0.3 RC3 预发布](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3) · [上一公开版 v0.9.2](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2) · [安装步骤](#安装windows-x64)
 
-**源码 · GitHub main** 下文介绍主线源码的运维、审批和教学能力。主线中的后续安全修复与功能变化见更新记录。 [未发布变更](CHANGELOG.md#unreleased) · [反馈问题](https://github.com/harryopo/tdsf-terminal-agent/issues)
+**公开源码**　下文的技术细节以 GitHub main 为准。RC3 是单独构建的 Windows 安装包，发布页自动生成的源码归档对应公开仓库快照，无法完整复现该安装包。[主线更新记录](CHANGELOG.md#unreleased) · [反馈问题](https://github.com/harryopo/tdsf-terminal-agent/issues)
 
 ## 实机演示
 
@@ -76,7 +92,7 @@ TDSF 将 Linux 终端、文件树、编辑器和运维 Agent 放进同一个工�
 TDSF 源于深圳信息职业技术大学 Linux 运维相关课程的真实实训需求，把“教师演示—学生跟随—真实回显—逐步纠错”的过程收进同一个终端工作区，以教学试用与自学练习为主要使用场景，并依据试用反馈持续迭代。
 
 - **适合教学机房与自学**：教学档叠加在观察权限之上，一次一张命令卡，降低误操作对整机的影响，也让每一步都对应真实输出。
-- **开源可核验**：源码以 Apache-2.0 协议公开，保留提交历史、Release 安装包、实机演示与更新记录；当前公开发布版为 v0.9.2，尚未进入安装包的主线改动在更新记录中单独标注。
+- **开发记录**　公开仓库保留提交历史、许可、演示和更新记录。安装包功能范围请查看[对应版本说明](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3)。
 - **站在成熟终端之上**：项目基于 Terax AI v0.8.6 架构扩展，新增 SSH 工作区、可见执行的运维 Agent 与 Linux 教学流程，许可见 [NOTICE](NOTICE)。
 
 ## 核心能力
@@ -102,7 +118,7 @@ TDSF 源于深圳信息职业技术大学 Linux 运维相关课程的真实实�
 - 本地 PTY / WSL / SSH 终端共用一套 xterm.js 渲染池，支持分屏；工作区各自独立的标签页集合。
 - **终端输出高亮**：默认增强可识别的代码、配置、参数列表与诊断输出，保留原生 ANSI 颜色和复制文本，不对活动输入行或全屏终端程序着色。
 - **命令预测**：内置 spec 索引、carapace 参数补全、短中文说明与 tldr 兜底释义，外加远端 shell 自身的命令集；带节流的参数补全，不会为每个按键起一个进程。静态参数不装也有；要提示**服务器上真实存在**的分支、文件名、服务名，先连接 SSH，再在「设置 → 终端预测 → 远端补全组件」里点「刷新」，选择那台服务器安装组件。检测异常不会缓存为“未安装”，安装期间该卡片的刷新按钮暂时禁用。
-- CodeMirror 6 编辑器 + LSP、远程文件编辑、命令片段库；选词翻译默认查内置词典（离线，不联网），点一次「AI 补全释义」才会调用你配置的模型补一条更详细的解释。
+- CodeMirror 6 编辑器 + LSP、远程文件编辑、命令片段库；选词翻译默认查内置词典（离线，不联网），点击模型翻译按钮后才会调用你配置的模型。
 
 ### 本地知识检索
 
@@ -142,11 +158,11 @@ TDSF 源于深圳信息职业技术大学 Linux 运维相关课程的真实实�
 
 教学模式不是第 26 个工具：它拦截上述工具调用，返回结构化的单步命令卡，由终端真实执行。
 
-未发布源码已补齐终端回读等工具的调用卡，并移除聊天里的附加证据区与固定核验尾注；后台取证、写后验证和安全审批保留。对话框右下角的「置信度」按钮打开运行记录浮窗，可查看、搜索当前会话的运行流程、对话与工具证据，并经确认导出脱敏 JSON 到本机。记录为有界摘要，不是完整持久审计，也不提供经过校准的正确概率；分享日志前仍须人工检查。上述调整尚未进入现有安装包。
+在 RC3 对话框右下角点击「置信度」，可查看当前会话的运行过程和工具证据。记录可能截断，不能当作正确率或完整审计日志。分享前请核对并移除敏感信息。
 
 ## 安全边界
 
-最新的远程文件审批、Python 风险识别与 SSH 转发隔离修复尚未打进现有安装包，见 [未发布变更](CHANGELOG.md#unreleased)。
+下列内容介绍公开源码的安全设计。RC3 的实际变化见[预发布说明](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3)，主线改动见[更新记录](CHANGELOG.md#unreleased)。
 
 - **影响分级**：当前判定产出 L0 / L2 / L3 / L4（L1 保留兼容）；未识别的命令按高风险处理，复合命令逐段拆开评估。
 - **硬底线黑名单**：灾难性操作直接拦截，不提供"仍要审批"的入口。
@@ -183,21 +199,21 @@ Python sidecar   （Strands Agent · 工具注册表 · 审批 · 知识检索 �
 
 发布形态是 **Windows x64 NSIS 安装包**（当前用户级安装，不需要管理员权限）。
 
-1. 从 [Releases](https://github.com/harryopo/tdsf-terminal-agent/releases) 下载 `TDSF.Terminal.Agent_<版本>_x64-setup.exe`，并在对应发行说明中查看 SHA-256。
+1. 从 [RC3 发布页](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3) 下载 `TDSF-Terminal-Agent_1.0.3-rc.3_x64-setup.exe`，并在对应发行说明中查看 SHA-256。
 2. 运行前先核对校验值：
 
    ```powershell
-   Get-FileHash '.\TDSF.Terminal.Agent_<版本>_x64-setup.exe' -Algorithm SHA256
+   Get-FileHash '.\TDSF-Terminal-Agent_1.0.3-rc.3_x64-setup.exe' -Algorithm SHA256
    ```
 
 3. 双击安装。只有在系统缺少 Microsoft WebView2 时，安装器才会去下载它。
-4. 打开 **设置 → 模型**，填入一个模型服务的 API Key，然后新建工作区（本地 / WSL / SSH）开始使用。
+4. 打开 **设置 → AI 模型**，填入一个模型服务的 API Key，然后新建工作区（本地 / WSL / SSH）开始使用。
 
 安装包目前未做 Authenticode 代码签名，Windows SmartScreen 首次运行可能提示"未知发布者"；核对 SHA-256 后再决定是否继续。
 
 ## 自动更新
 
-自 **0.9.0** 起，已安装的正式版会自己发现新版本：
+**RC3 仅手动下载。** 自动更新通道仍指向 v0.9.2。以下机制适用于带更新签名的正式更新。
 
 - 启动后约 8 秒检查一次，之后最多每 24 小时一次；检查只是拉取 GitHub Release 的更新清单，不上传任何本机数据。
 - 有新版本时，窗口底部状态栏出现提示；**不会弹模态打断你**。
@@ -231,15 +247,9 @@ Windows 下也可以直接双击仓库根目录的 `启动.bat`。开发版与�
 
 直接运行 Tauri 构建前，也需先运行 `pnpm fetch:carapace`。缺失或损坏的资源会阻断构建，不会生成缺组件的安装包。源码中的维护修复列在 [Unreleased](CHANGELOG.md#unreleased)，不会自动改写已发布的安装包。
 
-最新源码还修复了 Agent 工具卡的实时 SSH 回显接线：折叠时继续按调用身份收集，后台 stdout/stderr 分别显示，可见终端标为合流。结构化失败结果保留回显和退出码，已拒绝、已取消与结果未确认分别标示；未取得退出状态不冒充完成。这些改动尚待重建安装包与原生验收，不表示当前下载版已包含。
+SSH 工具卡区分拒绝、取消、失败和结果未确认。批准命令只说明用户同意执行，实际结果仍要查看对应终端的回显与退出状态。回复审批失败时，先核对原卡片的状态，避免重复执行。
 
-源码已移除可能留存丢弃输入和目录路径的旧终端调试缓冲，并防止已结束的审批/提问被迟到列表快照重新显示；正常输入、目录跟随和待办恢复保持不变。这两项也尚未打入下载版，不代表手动输入抖动已经修复。
-
-源码中的审批与提问卡会显示答复提交中并暂时禁用重复操作；只有身份与预期状态匹配的后端回执才算答复被接受。提交失败会保留卡片与原回答，允许重试答复而不重发命令；迟到失败不能恢复已结束的请求。会话免审显示标记也只在批准被接受且原归属仍为当前聊天时更新。此处改动仅针对 sidecar `needs_you` 答复链，尚未打入下载版；审批被接受不等于命令执行完成。
-
-中心 SSH 执行器的审批在调用、聊天和目标身份精确匹配时显示在原工具卡中，折叠工具详情不会隐藏审批按钮。当前聊天内未能关联工具的请求以及提问仍保留可答复的兜底区域，其他聊天的请求继续隔离；卡片位置变化不会丢失拒绝附言或提交状态。目标仅显示已知会话，不猜主机；后台审批与执行规则不变，此项也尚未打入下载版。
-
-发布流程：推一个 `v*` 标签 → CI 构建带签名的安装包与更新清单，落成**草稿** Release → 验收后手动发布。清单只解析已发布的版本，所以在点"发布"之前，客户端查不到它。
+正式更新流程使用数字版本标签 `vX.Y.Z`。CI 生成安装包、更新签名和清单，经过验收后再公开。RC3 使用单独的 Windows 预发布标签。
 
 ## 仓库结构
 
