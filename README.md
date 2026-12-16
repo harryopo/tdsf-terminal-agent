@@ -1,21 +1,25 @@
 <div align="center">
 
-# TDSF Terminal Agent
+<img src="assets/tdsf-readme-hero.jpg" width="100%" alt="TDSF Terminal Agent 实机界面：Linux 终端、SSH 文件树与 Agent 面板" />
 
-**面向 Linux 运维与实训的 AI 终端工作台**
+<a href="https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2"><img src="https://img.shields.io/badge/Download-Windows%20x64%20v0.9.2-34D399?style=for-the-badge&logo=windows&logoColor=0B1220" alt="Download Windows x64 v0.9.2" /></a>
+<a href="#实机演示"><img src="https://img.shields.io/badge/Demo-2%3A54%20Video-1F6FEB?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch demo" /></a>
+<a href="https://harryopo.github.io/tdsf-terminal-agent/"><img src="https://img.shields.io/badge/Website-GitHub%20Pages-21262D?style=for-the-badge&logo=github&logoColor=white" alt="Project website" /></a>
+<a href="#开发指南"><img src="https://img.shields.io/badge/Source-Dev%20Guide-21262D?style=for-the-badge&logo=github&logoColor=white" alt="Run from source" /></a>
 
-**中文** · [English](README.en.md)
+<img src="https://img.shields.io/github/v/release/harryopo/tdsf-terminal-agent?style=flat-square&color=34D399&label=release" alt="release" />
+<img src="https://img.shields.io/badge/Platform-Windows%20x64-1F6FEB?style=flat-square&logo=windows&logoColor=white" alt="platform Windows x64" />
+<img src="https://img.shields.io/github/license/harryopo/tdsf-terminal-agent?style=flat-square&color=238636" alt="license" />
+<img src="https://img.shields.io/github/actions/workflow/status/harryopo/tdsf-terminal-agent/ci.yml?branch=main&style=flat-square&label=CI" alt="CI" />
+<img src="https://img.shields.io/github/stars/harryopo/tdsf-terminal-agent?style=flat-square" alt="stars" />
+<img src="https://img.shields.io/github/forks/harryopo/tdsf-terminal-agent?style=flat-square" alt="forks" />
+<img src="https://img.shields.io/github/last-commit/harryopo/tdsf-terminal-agent?style=flat-square&label=last%20commit" alt="last commit" />
 
-[**下载 Windows x64 · v0.9.2**](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/v0.9.2) · [观看实机演示](#实机演示) · [从源码运行](#开发指南)
-
-[![主线 CI](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml?query=branch%3Amain)
-[![Apache 2.0 许可](https://img.shields.io/badge/license-Apache--2.0-555)](LICENSE)
-
-<img src="assets/tdsf-readme-hero.jpg" width="100%" alt="TDSF Terminal Agent 实机界面，展示 Linux 终端、SSH 文件树和 Agent 面板" />
-
-<sub>开发版实机截图</sub>
+<sub><a href="README.en.md">English</a> · 简体中文</sub>
 
 </div>
+
+> **版本与安全边界**：当前公开发布安装版为 **v0.9.2**（本地 / WSL / SSH 基础工作流与精简离线知识库）；主线中尚未打包的终端回读、远程文件审批、Python 风险识别等改动见 [更新记录](CHANGELOG.md#unreleased)。风险识别与审批是辅助决策，**不是操作系统沙箱**，本地命令仍以当前账户权限运行。
 
 ## 下载与源码
 
@@ -32,6 +36,8 @@ https://github.com/user-attachments/assets/098ef676-e903-4aeb-a0f9-24dfb33f9f5e
 ## 目录
 
 - [这是什么](#这是什么)
+- [亮点速览](#亮点速览)
+- [教学落地与开源](#教学落地与开源)
 - [核心能力](#核心能力)
 - [四档交互](#四档交互)
 - [工具清单（25 个）](#工具清单25-个)
@@ -53,6 +59,25 @@ TDSF 将 Linux 终端、文件树、编辑器和运维 Agent 放进同一个工�
 | 操作现场 | 执行与审批 | 运维实训 |
 | --- | --- | --- |
 | 连接本地、WSL 或 SSH 会话，浏览和编辑文件 | 查看送入终端的命令，在审批卡上决定是否批准，并核对实际回显 | 每步运行一张命令卡，结合本步结果继续学习 |
+
+## 亮点速览
+
+| 能力 | 说明 |
+| --- | --- |
+| **可控执行** | 观察 / 确认 / 自动三档权限，未知命令与状态变更逐条审批；风险分级、凭据读取提级、哈希链审计与熔断，写操作不静默改道。 |
+| **教学实训** | 教学档一次只给一张命令卡，由学习者本人执行，真实输出返回后再进入下一步；讲解覆盖原理、路径、设计、示例、易错点与练习，Agent 不代替学生跑完。 |
+| **远程连接** | 纯 Rust SSH/SFTP，多标签页各占独立连接，支持密钥与系统密钥库、TOFU 主机校验、端口转发、远程文件编辑与服务器资源监控。 |
+| **本地检索** | SQLite FTS5 关键词与 sqlite-vec 向量双路召回，RRF 融合排序；文档导入与知识检索在本机完成，检索过程不外发。 |
+| **终端补全** | xterm.js 真实回显、分屏与输出高亮，内置命令索引、参数补全、中文短说明与远端命令集，CodeMirror 编辑器与命令片段库。 |
+| **运行取证** | 25 个注册工具以注册表为 Schema 唯一真源，运行记录、工具证据与审批决策可查，确认后可导出脱敏 JSON。 |
+
+## 教学落地与开源
+
+TDSF 源于深圳信息职业技术大学 Linux 运维相关课程的真实实训需求，把“教师演示—学生跟随—真实回显—逐步纠错”的过程收进同一个终端工作区，以教学试用与自学练习为主要使用场景，并依据试用反馈持续迭代。
+
+- **适合教学机房与自学**：教学档叠加在观察权限之上，一次一张命令卡，降低误操作对整机的影响，也让每一步都对应真实输出。
+- **开源可核验**：源码以 Apache-2.0 协议公开，保留提交历史、Release 安装包、实机演示与更新记录；当前公开发布版为 v0.9.2，尚未进入安装包的主线改动在更新记录中单独标注。
+- **站在成熟终端之上**：项目基于 Terax AI v0.8.6 架构扩展，新增 SSH 工作区、可见执行的运维 Agent 与 Linux 教学流程，许可见 [NOTICE](NOTICE)。
 
 ## 核心能力
 
