@@ -23,7 +23,7 @@
 
 **让大家久等了。** 从上一版到现在，我们反复打磨了一堂 Linux 实训课里最常见的几个瞬间。命令敲错了，能不能先看懂再改？切到另一个终端，刚才的审批还跟着原来的会话吗？服务启动失败，下一步讲解能不能说清依据？我们希望把这些细节做扎实，再把新版本交到大家手里。
 
-**[下载 Windows x64 预发布安装包](https://github.com/harryopo/tdsf-terminal-agent/releases/download/windows-1.0.3-rc.3/TDSF-Terminal-Agent_1.0.3-rc.3_x64-setup.exe)** · [完整更新与 SHA-256](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3) · [看实机演示](#实机演示)
+**[下载 Windows x64 预发布安装包](https://github.com/harryopo/tdsf-terminal-agent/releases/download/windows-1.0.3-rc.3/TDSF-Terminal-Agent_1.0.3-rc.3_x64-setup.exe)** · [完整更新与 SHA-256](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3) · [看实机演示](#实机演示) · [加入 QQ 群](#社区与合作)
 
 | 实训时遇到的问题 | RC3 可以怎么帮你 |
 | --- | --- |
@@ -48,6 +48,14 @@
 https://github.com/user-attachments/assets/098ef676-e903-4aeb-a0f9-24dfb33f9f5e
 
 [观看高清原片](https://harryopo.github.io/tdsf-terminal-agent/assets/video/demo.mp4)
+
+## 社区与合作
+
+用 QQ 扫码，或搜索群号 **1070316594**。欢迎分享 Linux 实训案例、交流运维经验，也欢迎反馈问题。
+
+<a href="website/assets/qq-group.png"><img src="website/assets/qq-group.png" width="168" height="168" alt="用 QQ 扫码加入 TDSF 交流群 1070316594"></a>
+
+商务合作、课程共建或产品演示，欢迎在群内私信团队，或发邮件至 <2239868923@qq.com>。
 
 ## 目录
 

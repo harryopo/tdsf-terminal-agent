@@ -759,6 +759,36 @@ table.spec code { font-size: 0.92em; color: var(--fg-dim); }
 .doc-name { font-size: 15px; font-weight: 600; }
 .doc-desc { font-size: 12.5px; color: var(--fg-mute); }
 
+/* ----------------------------------------------------------- community --- */
+
+.release-links, .community p {
+  margin: var(--s-3) 0 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--fg-dim);
+}
+.release-links a, .community p a {
+  color: var(--fg);
+  border-bottom: 1px solid var(--line-strong);
+}
+.release-links a:hover, .community p a:hover { border-color: currentColor; }
+.community {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  margin-top: var(--s-12);
+  padding-top: var(--s-8);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: var(--nav-h);
+}
+.community img { display: block; border-radius: var(--r-md); }
+.community > a { flex-shrink: 0; }
+.community h3 { margin: 0; font-size: 21px; font-weight: 600; }
+.community strong { color: var(--fg); font-family: var(--mono); }
+@media (max-width: 560px) {
+  .community { flex-direction: column; text-align: center; gap: var(--s-4); }
+}
+
 /* -------------------------------------------------------------- footer --- */
 
 .footer { border-top: 1px solid var(--line); padding: var(--s-16) 0 var(--s-12); margin-top: var(--s-8); }
