@@ -53,7 +53,7 @@ Scan with QQ or search for group **1070316594** to share Linux lab exercises, di
 
 <a href="website/assets/qq-group.png"><img src="website/assets/qq-group.png" width="168" height="168" alt="Scan with QQ to join the TDSF group 1070316594"></a>
 
-For partnerships, course development, or a demo, message the team in the group or email [2239868923@qq.com](mailto:2239868923@qq.com).
+For partnerships, course development, or a demo, message the team in the group or email <2239868923@qq.com>.
 
 ## Contents
 

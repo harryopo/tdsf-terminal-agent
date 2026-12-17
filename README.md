@@ -55,7 +55,7 @@ https://github.com/user-attachments/assets/098ef676-e903-4aeb-a0f9-24dfb33f9f5e
 
 <a href="website/assets/qq-group.png"><img src="website/assets/qq-group.png" width="168" height="168" alt="用 QQ 扫码加入 TDSF 交流群 1070316594"></a>
 
-商务合作、课程共建或产品演示，欢迎在群内私信团队，或发邮件至 [2239868923@qq.com](mailto:2239868923@qq.com)。
+商务合作、课程共建或产品演示，欢迎在群内私信团队，或发邮件至 <2239868923@qq.com>。
 
 ## 目录
 
