@@ -6,7 +6,7 @@
 
 [中文](README.md) · **English**
 
-[**Download Windows x64 · 1.0.3 RC3 preview**](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3) · [Watch the demo](#demo-video) · [Run from source](#development)
+[**Download Windows x64 · 1.0.3 RC3 preview**](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3) · [Watch the demo](#demo-video) · [Join the QQ group](#community-and-partnerships) · [Run from source](#development)
 
 [![Main branch CI](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml?query=branch%3Amain)
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-555)](LICENSE)
@@ -46,6 +46,14 @@
 https://github.com/user-attachments/assets/098ef676-e903-4aeb-a0f9-24dfb33f9f5e
 
 [Watch the full-resolution video](https://harryopo.github.io/tdsf-terminal-agent/assets/video/demo.mp4)
+
+## Community and partnerships
+
+Scan with QQ or search for group **1070316594** to share Linux lab exercises, discuss troubleshooting, or report problems.
+
+<a href="website/assets/qq-group.png"><img src="website/assets/qq-group.png" width="168" height="168" alt="Scan with QQ to join the TDSF group 1070316594"></a>
+
+For partnerships, course development, or a demo, message the team in the group or email [2239868923@qq.com](mailto:2239868923@qq.com).
 
 ## Contents
 

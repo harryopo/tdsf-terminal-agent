@@ -31,7 +31,7 @@
       <a href="#demo">演示</a>
       <a href="#architecture">架构</a>
       <a href="#start">开始</a>
-      <a class="nav-cta" href="https://github.com/harryopo/tdsf-terminal-agent/releases/latest" target="_blank" rel="noopener">下载</a>
+      <a class="nav-cta" href="https://github.com/harryopo/tdsf-terminal-agent/releases/download/windows-1.0.3-rc.3/TDSF-Terminal-Agent_1.0.3-rc.3_x64-setup.exe">下载 RC3</a>
     </nav>
     <span class="lang"><a href="en/" hreflang="en" lang="en">EN</a></span>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-label="打开导航"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -54,13 +54,14 @@
           退出码与 stderr 如实上报。本地 / WSL / SSH 三种工作区，一个窗口。
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/harryopo/tdsf-terminal-agent/releases/latest" target="_blank" rel="noopener">下载 Windows 版</a>
+          <a class="btn btn-primary" href="https://github.com/harryopo/tdsf-terminal-agent/releases/download/windows-1.0.3-rc.3/TDSF-Terminal-Agent_1.0.3-rc.3_x64-setup.exe">下载 Windows x64</a>
           <a class="btn btn-ghost" href="#demo">观看演示</a>
           <a class="btn btn-ghost" href="https://github.com/harryopo/tdsf-terminal-agent" target="_blank" rel="noopener">源码仓库</a>
         </div>
+        <p class="release-links"><a href="https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3">1.0.3 RC3 预发布</a> · 仅手动下载 · <a href="#community">交流群与商务合作</a></p>
         <dl class="hero-stats">
           <div><dt>25</dt><dd>内置运维工具</dd></div>
-          <div><dt>8</dt><dd>Linux 运维技能</dd></div>
+          <div><dt>10</dt><dd>Linux 运维技能</dd></div>
           <div><dt>15</dt><dd>终端主题</dd></div>
           <div><dt>3</dt><dd>独立进程</dd></div>
         </dl>
@@ -76,14 +77,14 @@
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <span>25 BUILT-IN TOOLS</span>
-        <span>8 LINUX SKILLS</span>
+        <span>10 LINUX SKILLS</span>
         <span>15 TERMINAL THEMES</span>
         <span>SSH / SFTP / TUNNELS</span>
         <span>LOCAL KNOWLEDGE (FTS5 + VEC)</span>
         <span>VISIBLE EXECUTION</span>
         <span>APPROVAL FIFO</span>
         <span>25 BUILT-IN TOOLS</span>
-        <span>8 LINUX SKILLS</span>
+        <span>10 LINUX SKILLS</span>
         <span>15 TERMINAL THEMES</span>
         <span>SSH / SFTP / TUNNELS</span>
         <span>LOCAL KNOWLEDGE (FTS5 + VEC)</span>
@@ -171,7 +172,7 @@
             <li>本地 PTY / WSL / SSH 终端共用 xterm.js 渲染池，支持分屏与多标签</li>
             <li>命令预测：内置 spec 索引 + carapace 参数补全 + 中文 tldr 描述 + 远端命令集</li>
             <li>CodeMirror 6 编辑器 + LSP、远程文件编辑</li>
-            <li>离线选词翻译、命令片段（Snippets）、15 套内置主题</li>
+            <li>选词默认离线翻译，点击后可用已配置的 AI 模型翻译。另有命令片段和 15 套主题</li>
           </ul>
         </article>
       </div>
@@ -298,7 +299,7 @@
       <div class="section-head reveal">
         <p class="eyebrow">Get Started</p>
         <h2>从源码运行</h2>
-        <p>环境要求：Node.js ≥ 20、pnpm ≥ 9、Rust stable、Python ≥ 3.12。</p>
+        <p>环境要求：Node.js 24、pnpm 11.24.0、Rust ≥ 1.90、Python ≥ 3.11。</p>
       </div>
       <div class="quick reveal">
         <pre class="code-block"><span class="c"># 1. 安装前端依赖</span>
@@ -315,7 +316,7 @@ pnpm tauri:dev
           <li><span><strong>在工作区内新建对话</strong>：Agent 只看到该工作区的环境；同工作区的对话共享记忆。</span></li>
         </ol>
       </div>
-      <p class="note reveal">当前提供源码运行方式与 Windows 安装包；安装包尚未做 Authenticode 签名，首次运行可能提示"未知发布者"，请先核对 SHA-256。关注 <a href="https://github.com/harryopo/tdsf-terminal-agent/releases" target="_blank" rel="noopener">Releases</a> 获取最新版本。</p>
+      <p class="note reveal"><a href="https://github.com/harryopo/tdsf-terminal-agent/releases/download/windows-1.0.3-rc.3/TDSF-Terminal-Agent_1.0.3-rc.3_x64-setup.exe">Windows x64 RC3 安装包</a>为独立构建的预发布版，仅提供手动下载。安装包暂未进行 Authenticode 签名，Windows 可能提示“未知发布者”。安装前请查看<a href="https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3">版本说明并核对 SHA-256</a>。</p>
     </div>
   </section>
 
@@ -328,9 +329,17 @@ pnpm tauri:dev
       </div>
       <div class="docs-grid reveal">
         <a class="doc-link" href="https://github.com/harryopo/tdsf-terminal-agent/blob/main/README.md" target="_blank" rel="noopener"><span class="doc-name">README</span><span class="doc-desc">项目总览、能力清单、快速开始</span></a>
-        <a class="doc-link" href="https://github.com/harryopo/tdsf-terminal-agent" target="_blank" rel="noopener"><span class="doc-name">源码仓库</span><span class="doc-desc">完整源码、提交记录与分支</span></a>
+        <a class="doc-link" href="https://github.com/harryopo/tdsf-terminal-agent" target="_blank" rel="noopener"><span class="doc-name">源码仓库</span><span class="doc-desc">公开源码、提交记录与分支</span></a>
         <a class="doc-link" href="https://github.com/harryopo/tdsf-terminal-agent/issues" target="_blank" rel="noopener"><span class="doc-name">问题反馈</span><span class="doc-desc">缺陷报告与功能建议</span></a>
         <a class="doc-link" href="https://github.com/harryopo/tdsf-terminal-agent/blob/main/LICENSE" target="_blank" rel="noopener"><span class="doc-name">许可</span><span class="doc-desc">Apache-2.0</span></a>
+      </div>
+      <div class="community" id="community">
+        <a href="assets/qq-group.png"><img src="assets/qq-group.png" width="144" height="144" alt="放大查看 TDSF 交流群 1070316594 的 QQ 二维码" loading="lazy" /></a>
+        <div>
+          <h3>加入 TDSF 交流群</h3>
+          <p>用 QQ 扫码或搜索群号 <strong>1070316594</strong>，一起交流 Linux 实训经验、反馈问题、讨论新功能。</p>
+          <p>欢迎私信交流，商务合作请发邮件至 <a href="mailto:2239868923@qq.com">2239868923@qq.com</a></p>
+        </div>
       </div>
     </div>
   </section>
