@@ -67,6 +67,7 @@ For partnerships, course development, or a demo, message the team in the group o
 - [Automatic updates](#automatic-updates)
 - [Development](#development)
 - [Repository layout](#repository-layout)
+- [Promo site maintenance](#promo-site-maintenance)
 - [Privacy and data](#privacy-and-data)
 - [License and origin](#license-and-origin)
 
@@ -237,7 +238,7 @@ src-tauri/
   capabilities/     Tauri permission sets
   tauri.*.conf.json release / dev / per-platform configuration
 scripts/            build and data-generation scripts; probe/ holds the real-window gates
-website/            promo page (deployed to GitHub Pages)
+website/            promo page (deployed to GitHub Pages; source/asset index in website/README.md)
 assets/             logo sources and the README screenshot banner
 .github/workflows/  CI (frontend / Python / Rust on three platforms) · release · Pages
 ```
@@ -246,7 +247,7 @@ assets/             logo sources and the README screenshot banner
 
 Live: <https://harryopo.github.io/tdsf-terminal-agent/> (English: [/en/](https://harryopo.github.io/tdsf-terminal-agent/en/)).
 
-- **Source location**: the `website/` directory at the repository root — part of this repository, unrelated to `src/` or `src-tauri/`.
+- **Source location**: the `website/` directory at the repository root — part of this repository, unrelated to `src/` or `src-tauri/`. Full file/asset index: [website/README.md](website/README.md).
   - `index.html` — Chinese home page (`/`)
   - `en/index.html` — English home page (`/en/`)
   - `style.css`, `script.js` — shared by both pages

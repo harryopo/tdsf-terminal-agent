@@ -71,6 +71,7 @@ https://github.com/user-attachments/assets/098ef676-e903-4aeb-a0f9-24dfb33f9f5e
 - [自动更新](#自动更新)
 - [开发指南](#开发指南)
 - [仓库结构](#仓库结构)
+- [宣传页维护](#宣传页维护)
 - [隐私与数据](#隐私与数据)
 - [许可与来源](#许可与来源)
 
@@ -270,10 +271,20 @@ src-tauri/
   capabilities/     Tauri 权限清单
   tauri.*.conf.json 正式 / 开发 / 各平台配置
 scripts/            构建与资源生成脚本；probe/ 下是真机门禁
-website/            宣传页（部署到 GitHub Pages）
+website/            宣传页（部署到 GitHub Pages；源码与素材索引见 website/README.md）
 assets/             Logo 与 README 实机横幅
 .github/workflows/  CI（前端 / Python / Rust 三平台） · 发布 · Pages
 ```
+
+## 宣传页维护
+
+线上地址：<https://harryopo.github.io/tdsf-terminal-agent/>（英文版在 [/en/](https://harryopo.github.io/tdsf-terminal-agent/en/)）。
+源码、图片、视频素材与更新步骤的完整索引见 **[website/README.md](website/README.md)**。
+
+- **源码位置**：仓库根目录 `website/`——`index.html`（中文）、`en/index.html`（英文）、`style.css`、`script.js`、`assets/`（首屏产品图、演示视频与封面、QQ 群二维码、logo）。
+- **部署**：`.github/workflows/pages.yml` 在 **push 到 `main` 且改动 `website/**`** 时把整个目录原样上传，**没有构建步骤**；约 1–3 分钟生效（CDN 缓存）。
+- **本地预览**：直接打开 `website/index.html`，或 `npx serve website` 后访问 `/` 与 `/en/`。
+- **只有 `website/` 触发部署**；改 `src/`、`src-tauri/` 不会影响宣传页。素材规格与替换步骤见 [website/README.md](website/README.md)。
 
 ## 隐私与数据
 
