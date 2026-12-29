@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="74" viewBox="0 0 240 74" role="img" aria-label="macOS — From source">
+  <rect x="0.5" y="0.5" width="239" height="73" rx="13.5" fill="#0E1620" stroke="#FFFFFF" stroke-opacity=".16" />
+  <rect x="14" y="19" width="36" height="36" rx="10" fill="#FFFFFF" fill-opacity=".07" /><text x="32" y="44.5" text-anchor="middle" font-family="'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols', sans-serif" font-size="21" fill="#F5F1E6">⌘</text>
+  <text x="62" y="34" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="650" fill="#F5F1E6">macOS</text>
+  <text x="62" y="51" font-family="'Cascadia Code', Consolas, monospace" font-size="8.5" letter-spacing="1.1" fill="#8A9A96" fill-opacity="1">FROM SOURCE</text>
+</svg>

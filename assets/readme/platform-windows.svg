@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="74" viewBox="0 0 240 74" role="img" aria-label="Windows 10 &amp; 11 — Installer (x64)">
+  <rect width="240" height="74" rx="14" fill="#5FE3C0" />
+  <g transform="translate(24 29)" fill="#04140F"><rect x="0" y="0" width="12" height="12" rx="2"/><rect x="15" y="0" width="12" height="12" rx="2"/><rect x="0" y="15" width="12" height="12" rx="2"/><rect x="15" y="15" width="12" height="12" rx="2"/></g>
+  <text x="62" y="34" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="650" fill="#04140F">Windows 10 &amp; 11</text>
+  <text x="62" y="51" font-family="'Cascadia Code', Consolas, monospace" font-size="8.5" letter-spacing="1.1" fill="#04140F" fill-opacity=".72">INSTALLER · X64</text>
+</svg>

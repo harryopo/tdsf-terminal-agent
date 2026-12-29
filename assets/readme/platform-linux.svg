@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="74" viewBox="0 0 240 74" role="img" aria-label="Linux — From source">
+  <rect x="0.5" y="0.5" width="239" height="73" rx="13.5" fill="#0E1620" stroke="#FFFFFF" stroke-opacity=".16" />
+  <rect x="14" y="19" width="36" height="36" rx="10" fill="#FFFFFF" fill-opacity=".07" /><text x="32" y="43" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="13" letter-spacing="-0.4" fill="#F5F1E6">&gt;_</text>
+  <text x="62" y="34" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="650" fill="#F5F1E6">Linux</text>
+  <text x="62" y="51" font-family="'Cascadia Code', Consolas, monospace" font-size="8.5" letter-spacing="1.1" fill="#8A9A96" fill-opacity="1">FROM SOURCE</text>
+</svg>

@@ -1,19 +1,26 @@
 <div align="center">
 
+<img src="assets/logo.svg" width="88" height="88" alt="TDSF Terminal Agent" />
+
 # TDSF Terminal Agent
 
-**An AI terminal workbench for Linux operations and hands-on learning**
+**The AI works in your real terminal.**
 
-[中文](README.md) · **English**
+The visible AI terminal · Visible execution · Trusted approvals · Observable sessions · One integrated workspace
 
-[**Download Windows x64 · 1.0.3 RC3 preview**](https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3) · [Watch the demo](#demo-video) · [Join the QQ group](#community-and-partnerships) · [Run from source](#development)
+<p>
+  <a href="https://github.com/harryopo/tdsf-terminal-agent/releases"><img src="assets/readme/platform-windows.svg" width="240" height="74" alt="Windows 10 &amp; 11 · Installer (x64)" /></a>
+  <a href="https://github.com/harryopo/tdsf-terminal-agent"><img src="assets/readme/platform-macos.svg" width="240" height="74" alt="macOS · From source" /></a>
+  <a href="https://github.com/harryopo/tdsf-terminal-agent"><img src="assets/readme/platform-linux.svg" width="240" height="74" alt="Linux · From source" /></a>
+</p>
 
-[![Main branch CI](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/harryopo/tdsf-terminal-agent/actions/workflows/ci.yml?query=branch%3Amain)
-[![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-555)](LICENSE)
+[Documentation](#development) · [Releases](https://github.com/harryopo/tdsf-terminal-agent/releases) · [GitHub](https://github.com/harryopo/tdsf-terminal-agent) · [Community](#community-and-partnerships) · [Demo](#demo-video)
 
-<img src="assets/tdsf-readme-hero.jpg" width="100%" alt="TDSF Terminal Agent showing a Linux terminal, the SSH file tree, and the agent panel" />
+<img src="assets/readme/badges.svg" width="760" alt="Apache-2.0 · Tauri 2 · Rust · 25 tools · Local offline knowledge · Windows x64" />
 
-<sub>Screenshot from a development build</sub>
+<a href="website/assets/product-hero.png"><img src="assets/readme/hero-shot.jpg" width="100%" alt="TDSF Terminal Agent window: remote file tree, a live SSH terminal and the AI agent panel" /></a>
+
+<sub>Screenshot from a development build · <a href="README.md">中文</a></sub>
 
 </div>
 

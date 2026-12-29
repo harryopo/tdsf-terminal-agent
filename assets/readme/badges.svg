@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="810" height="26" viewBox="0 0 810 26" role="img" aria-label="license Apache-2.0 · stack Tauri 2 · Rust · tools 25 · knowledge Local · offline · platform Windows x64">
+  <g transform="translate(0 0)">
+    <rect width="154" height="26" rx="7" fill="#0E1620" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <path d="M67 1V25" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <rect x="67" y="1" width="86" height="24" rx="6" fill="#1B373A"/>
+    <text x="10" y="17" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" fill="#8A9A96">license</text>
+    <text x="77" y="17" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" fill="#5FE3C0">Apache-2.0</text>
+  </g>
+  <g transform="translate(162 0)">
+    <rect width="168" height="26" rx="7" fill="#0E1620" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <path d="M54 1V25" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <rect x="54" y="1" width="113" height="24" rx="6" fill="#1B373A"/>
+    <text x="10" y="17" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" fill="#8A9A96">stack</text>
+    <text x="64" y="17" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" fill="#5FE3C0">Tauri 2 · Rust</text>
+  </g>
+  <g transform="translate(338 0)">
+    <rect width="87" height="26" rx="7" fill="#0E1620" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <path d="M54 1V25" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <rect x="54" y="1" width="32" height="24" rx="6" fill="#1B373A"/>
+    <text x="10" y="17" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" fill="#8A9A96">tools</text>
+    <text x="64" y="17" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" fill="#5FE3C0">25</text>
+  </g>
+  <g transform="translate(433 0)">
+    <rect width="201" height="26" rx="7" fill="#0E1620" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <path d="M80 1V25" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <rect x="80" y="1" width="120" height="24" rx="6" fill="#1B373A"/>
+    <text x="10" y="17" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" fill="#8A9A96">knowledge</text>
+    <text x="90" y="17" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" fill="#5FE3C0">Local · offline</text>
+  </g>
+  <g transform="translate(642 0)">
+    <rect width="168" height="26" rx="7" fill="#0E1620" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <path d="M74 1V25" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <rect x="74" y="1" width="93" height="24" rx="6" fill="#1B373A"/>
+    <text x="10" y="17" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" fill="#8A9A96">platform</text>
+    <text x="84" y="17" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" fill="#5FE3C0">Windows x64</text>
+  </g>
+</svg>
