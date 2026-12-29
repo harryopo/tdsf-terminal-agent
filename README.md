@@ -1,21 +1,26 @@
 <div align="center">
 
-<img src="assets/tdsf-readme-hero.jpg" width="100%" alt="TDSF Terminal Agent 实机界面：Linux 终端、SSH 文件树与 Agent 面板" />
+<img src="assets/logo.svg" width="88" height="88" alt="TDSF Terminal Agent" />
 
-<a href="https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3"><img src="https://img.shields.io/badge/Windows%20x64-1.0.3%20RC3%20Preview-5FE3C0?style=for-the-badge&logo=windows&logoColor=0B1220" alt="Windows x64 1.0.3 RC3 预发布" /></a>
-<a href="#实机演示"><img src="https://img.shields.io/badge/Demo-2%3A54%20Video-1F6FEB?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch demo" /></a>
-<a href="https://harryopo.github.io/tdsf-terminal-agent/"><img src="https://img.shields.io/badge/Website-GitHub%20Pages-21262D?style=for-the-badge&logo=github&logoColor=white" alt="Project website" /></a>
-<a href="#开发指南"><img src="https://img.shields.io/badge/Source-Dev%20Guide-21262D?style=for-the-badge&logo=github&logoColor=white" alt="Run from source" /></a>
+# TDSF Terminal Agent
 
-<img src="https://img.shields.io/github/v/release/harryopo/tdsf-terminal-agent?style=flat-square&color=5FE3C0&label=auto%20update" alt="release" />
-<img src="https://img.shields.io/badge/Platform-Windows%20x64-1F6FEB?style=flat-square&logo=windows&logoColor=white" alt="platform Windows x64" />
-<img src="https://img.shields.io/github/license/harryopo/tdsf-terminal-agent?style=flat-square&color=238636" alt="license" />
-<img src="https://img.shields.io/github/actions/workflow/status/harryopo/tdsf-terminal-agent/ci.yml?branch=main&style=flat-square&label=CI" alt="CI" />
-<img src="https://img.shields.io/github/stars/harryopo/tdsf-terminal-agent?style=flat-square" alt="stars" />
-<img src="https://img.shields.io/github/forks/harryopo/tdsf-terminal-agent?style=flat-square" alt="forks" />
-<img src="https://img.shields.io/github/last-commit/harryopo/tdsf-terminal-agent?style=flat-square&label=last%20commit" alt="last commit" />
+**终端里的事，交给 AI 也不失手。**
 
-<sub><a href="README.en.md">English</a> · 简体中文</sub>
+看得见的 AI 终端 · 执行可见 · 审批可信 · 会话可观测 · 一体化工作区
+
+<p>
+  <a href="https://github.com/harryopo/tdsf-terminal-agent/releases"><img src="assets/readme/platform-windows.svg" width="240" height="74" alt="Windows 10 &amp; 11 · Installer (x64)" /></a>
+  <a href="https://github.com/harryopo/tdsf-terminal-agent"><img src="assets/readme/platform-macos.svg" width="240" height="74" alt="macOS · From source" /></a>
+  <a href="https://github.com/harryopo/tdsf-terminal-agent"><img src="assets/readme/platform-linux.svg" width="240" height="74" alt="Linux · From source" /></a>
+</p>
+
+[文档](#开发指南) · [发布](https://github.com/harryopo/tdsf-terminal-agent/releases) · [GitHub](https://github.com/harryopo/tdsf-terminal-agent) · [社区](#社区与合作) · [实机演示](#实机演示)
+
+<img src="assets/readme/badges.svg" width="760" alt="Apache-2.0 · Tauri 2 · Rust · 25 tools · Local offline knowledge · Windows x64" />
+
+<a href="website/assets/product-hero.png"><img src="assets/readme/hero-shot.jpg" width="100%" alt="TDSF Terminal Agent 主界面：左侧远程文件树、中间 SSH 终端、右侧 AI Agent 面板" /></a>
+
+<sub>开发版界面截图 · <a href="README.en.md">English</a></sub>
 
 </div>
 

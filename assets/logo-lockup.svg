@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 160" role="img" aria-label="TDSF Terminal Agent">
-  <!-- 横向锁定版（README 页眉用）：标记 + 字标 -->
-  <defs>
-    <linearGradient id="lockup-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#454545" />
-      <stop offset="1" stop-color="#313131" />
-    </linearGradient>
-  </defs>
-  <g transform="translate(8, 16)">
-    <rect width="128" height="128" rx="29" fill="url(#lockup-bg)" />
-    <path d="M37 43 L68 64 L37 85" fill="none" stroke="#F5F1E6" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" />
-    <rect x="74" y="79.5" width="29" height="9.5" rx="4.75" fill="#F5F1E6" />
+  <!-- 横向锁定版：Stacked Panes 标记 + 字标（2026-12-29 品牌）；自带深色底，浅色/深色主题都可用 -->
+  <rect width="760" height="160" rx="28" fill="#081018" />
+  <svg x="20" y="24" width="112" height="112" viewBox="0 0 512 512" aria-hidden="true">
+    <defs><linearGradient id="lockup-mark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f37"/><stop offset="1" stop-color="#12151a"/></linearGradient></defs>
+    <rect width="512" height="512" rx="115" fill="url(#lockup-mark)" />
+    <rect x="6" y="6" width="500" height="500" rx="110" fill="none" stroke="#F5F1E6" stroke-opacity="0.10" stroke-width="3" />
+    <rect x="122" y="112" width="268" height="268" rx="46" fill="none" stroke="#F5F1E6" stroke-opacity="0.40" stroke-width="28" />
+    <rect x="172" y="160" width="268" height="268" rx="46" fill="#1E2229" stroke="#F5F1E6" stroke-width="28" />
+    <circle cx="214" cy="206" r="9" fill="#F5F1E6" fill-opacity="0.55" /><circle cx="240" cy="206" r="9" fill="#F5F1E6" fill-opacity="0.55" /><circle cx="266" cy="206" r="9" fill="#F5F1E6" fill-opacity="0.55" />
+    <path d="M226 286 L282 330 L226 374" fill="none" stroke="#F5F1E6" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="300" y="352" width="74" height="36" rx="18" fill="#5FE3C0" />
+  </svg>
+  <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <text x="156" y="90" font-size="58" font-weight="700" letter-spacing="-2.5" fill="#F5F1E6">TDSF</text>
   </g>
-  <g fill="#F5F1E6" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace">
-    <text x="164" y="72" font-size="42" font-weight="700" letter-spacing="-0.5">TDSF</text>
-    <text x="164" y="108" font-size="21" fill="#A8A49B" letter-spacing="2.4">TERMINAL AGENT</text>
-  </g>
+  <text x="159" y="122" font-family="'Cascadia Code', Consolas, monospace" font-size="16" letter-spacing="4.6" fill="#8A9A96">TERMINAL AGENT</text>
 </svg>
