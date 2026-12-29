@@ -2,12 +2,12 @@
 
 <img src="assets/tdsf-readme-hero.jpg" width="100%" alt="TDSF Terminal Agent 实机界面：Linux 终端、SSH 文件树与 Agent 面板" />
 
-<a href="https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3"><img src="https://img.shields.io/badge/Windows%20x64-1.0.3%20RC3%20Preview-34D399?style=for-the-badge&logo=windows&logoColor=0B1220" alt="Windows x64 1.0.3 RC3 预发布" /></a>
+<a href="https://github.com/harryopo/tdsf-terminal-agent/releases/tag/windows-1.0.3-rc.3"><img src="https://img.shields.io/badge/Windows%20x64-1.0.3%20RC3%20Preview-5FE3C0?style=for-the-badge&logo=windows&logoColor=0B1220" alt="Windows x64 1.0.3 RC3 预发布" /></a>
 <a href="#实机演示"><img src="https://img.shields.io/badge/Demo-2%3A54%20Video-1F6FEB?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch demo" /></a>
 <a href="https://harryopo.github.io/tdsf-terminal-agent/"><img src="https://img.shields.io/badge/Website-GitHub%20Pages-21262D?style=for-the-badge&logo=github&logoColor=white" alt="Project website" /></a>
 <a href="#开发指南"><img src="https://img.shields.io/badge/Source-Dev%20Guide-21262D?style=for-the-badge&logo=github&logoColor=white" alt="Run from source" /></a>
 
-<img src="https://img.shields.io/github/v/release/harryopo/tdsf-terminal-agent?style=flat-square&color=34D399&label=auto%20update" alt="release" />
+<img src="https://img.shields.io/github/v/release/harryopo/tdsf-terminal-agent?style=flat-square&color=5FE3C0&label=auto%20update" alt="release" />
 <img src="https://img.shields.io/badge/Platform-Windows%20x64-1F6FEB?style=flat-square&logo=windows&logoColor=white" alt="platform Windows x64" />
 <img src="https://img.shields.io/github/license/harryopo/tdsf-terminal-agent?style=flat-square&color=238636" alt="license" />
 <img src="https://img.shields.io/github/actions/workflow/status/harryopo/tdsf-terminal-agent/ci.yml?branch=main&style=flat-square&label=CI" alt="CI" />
@@ -272,6 +272,7 @@ src-tauri/
   tauri.*.conf.json 正式 / 开发 / 各平台配置
 scripts/            构建与资源生成脚本；probe/ 下是真机门禁
 website/            宣传页（部署到 GitHub Pages；源码与素材索引见 website/README.md）
+site/               品牌官网（tdsf.hengwork.cn 部署源；薄荷主题，按系统语言自动中英）
 assets/             Logo 与 README 实机横幅
 .github/workflows/  CI（前端 / Python / Rust 三平台） · 发布 · Pages
 ```
