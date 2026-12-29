@@ -1,5 +1,6 @@
 /* TDSF Terminal Agent — promo site behaviour
    ----------------------------------------------------------------------------
+   0. Language: auto-redirect to zh/en on first visit, manual links persist
    1. Sticky nav: hairline appears after scrolling, active link follows section
    2. Mobile nav toggle
    3. Section reveal (IntersectionObserver, respects reduced motion)
@@ -9,6 +10,72 @@
 
 (function () {
   "use strict";
+
+  /* --------------------------------------------------------- language --- */
+
+  // Auto-select the page language on first visit: Chinese for zh-* systems,
+  // English otherwise. The header / footer EN / 中文 links override the choice
+  // and save it in localStorage. ?lang=zh|en forces a language for one visit.
+  var LANG_KEY = "tdsf.lang";
+  var pageLang = /^zh/i.test(document.documentElement.lang || "") ? "zh" : "en";
+  var langLinks = Array.prototype.slice.call(document.querySelectorAll("a[hreflang]"));
+
+  function storedLang() {
+    try {
+      var value = window.localStorage.getItem(LANG_KEY);
+      return value === "zh" || value === "en" ? value : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function systemLang() {
+    var first = navigator.languages && navigator.languages.length
+      ? navigator.languages[0]
+      : navigator.language || "en";
+    return /^zh/i.test(String(first)) ? "zh" : "en";
+  }
+
+  var altLang = pageLang === "en" ? "zh-CN" : "en";
+  var altLink = null;
+  for (var i = 0; i < langLinks.length; i++) {
+    if (langLinks[i].getAttribute("hreflang") === altLang) {
+      altLink = langLinks[i];
+      break;
+    }
+  }
+
+  if (altLink) {
+    var queryLang = null;
+    try {
+      queryLang = new URLSearchParams(window.location.search).get("lang");
+    } catch (err) {
+      queryLang = null;
+    }
+    var desired = queryLang === "zh" || queryLang === "en"
+      ? queryLang
+      : storedLang() || systemLang();
+
+    if (desired !== pageLang) {
+      var target = altLink.getAttribute("href");
+      if (queryLang === "zh" || queryLang === "en") {
+        target += (target.indexOf("?") === -1 ? "?" : "&") + "lang=" + queryLang;
+      }
+      window.location.replace(target + window.location.hash);
+      return;
+    }
+  }
+
+  langLinks.forEach(function (link) {
+    link.addEventListener("click", function () {
+      var target = /^zh/i.test(link.getAttribute("hreflang") || "") ? "zh" : "en";
+      try {
+        window.localStorage.setItem(LANG_KEY, target);
+      } catch (err) {
+        /* storage unavailable: navigation still switches the page */
+      }
+    });
+  });
 
   var reduceMotion =
     window.matchMedia &&

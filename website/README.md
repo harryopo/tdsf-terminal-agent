@@ -12,12 +12,13 @@
 | 中文首页 | `website/index.html` |
 | 英文首页 | `website/en/index.html` |
 | 样式（设计变量、布局、响应式） | `website/style.css` |
-| 交互（导航高亮、移动端菜单、滚动渐显、视频点击播放） | `website/script.js` |
+| 交互（导航高亮、移动端菜单、滚动渐显、视频点击播放、首次访问自动选语言） | `website/script.js` |
 | **首屏产品截图** | `website/assets/product-hero.png` |
 | **演示视频 / 视频封面** | `website/assets/video/demo.mp4`、`website/assets/video/poster.png` |
 | Logo / favicon | `website/assets/logo.svg` |
 | QQ 交流群二维码 | `website/assets/qq-group.png` |
 | 部署配置 | `.github/workflows/pages.yml` |
+| 新版品牌站（薄荷主题 + Stacked Panes，tdsf.hengwork.cn 部署源） | `site/`（见 `site/README.md`） |
 | 设计方向与历史记录 | `docs/updates/`、README 的「宣传页维护」小节 |
 
 快速查某个资源被谁引用：
@@ -57,8 +58,8 @@ website/
 |---|---|---|---|---|
 | `assets/product-hero.png` | 首屏产品截图（LCP）、社交分享图 | 2178×1340，约 308KB | 两页首屏 `<img fetchpriority="high">`、`<link rel="preload">`、`og:image` | 同名替换同尺寸截图；两页 `alt` 同步 |
 | `assets/qq-group.png` | 社区 QQ 群二维码 | 1080×1080，约 823KB | 两页 `#community` 区块（144×144）；根 `README.md` / `README.en.md` 社区段落（168×168） | 同名替换二维码图 |
-| `assets/video/demo.mp4` | 演示视频（点击封面后加载） | 1280×720@30fps，H.264 High CRF25 + AAC 128k，2:54.83，约 18.1MB，`+faststart` | 两页 `#demo` 的 `<video><source>`；根 README「观看高清原片」链接指向线上此文件 | 见 §5.1 |
-| `assets/video/poster.png` | 演示视频封面 | 1280×720，约 507KB | 两页 `<video poster>` 与封面按钮 `<img>` | 见 §5.1（随视频一起换） |
+| `assets/video/demo.mp4` | 演示视频（点击封面后加载） | 1280×720@30fps，H.264 High CRF25 + AAC 128k，2:54.83，约 18.1MB，`+faststart` | 两页 `#demo` 的 `<video><source>`；根 README「观看高清原片」链接指向线上此文件 | 见 §6.1 |
+| `assets/video/poster.png` | 演示视频封面 | 1280×720，约 507KB | 两页 `<video poster>` 与封面按钮 `<img>` | 见 §6.1（随视频一起换） |
 | `assets/logo.svg` | 品牌 logo / favicon | 矢量，约 1KB | 两页导航、页脚、`<link rel="icon">` | 同名替换 |
 | `assets/video/.gitkeep` | 保留空目录 | 0 字节 | — | 不要删 |
 
@@ -71,7 +72,14 @@ website/
 - 历史视频与当前版本：当前 `demo.mp4` 为 2026-11-22 替换的新版宣传片（见 PR #62 与
   `docs/updates/`）；后续若更换，覆盖同名文件即可。
 
-## 4. 部署机制
+## 4. 语言自动切换
+
+- 首次访问按浏览器语言选择：`zh-*` 进中文页（`/`），其余进英文页（`/en/`）。
+- 点击页头 / 页脚的语言链接后，选择写入 `localStorage["tdsf.lang"]`，之后访问任一语言页都会按该偏好跳转。
+- `?lang=zh` / `?lang=en` 可强制本次显示语言（跳转时保留参数），便于分享与验收。
+- 逻辑全部在 `website/script.js` 开头；页面视觉、文案与 HTML 结构未改。
+
+## 5. 部署机制
 
 ```text
 push 到 main 且改动 website/**
@@ -87,9 +95,9 @@ push 到 main 且改动 website/**
   若同一个 run 重跑后出现 `Multiple artifacts named "github-pages"`，用 `workflow_dispatch` 触发全新 run 即可。
 - 线上缓存：浏览器若仍显示旧版，按 `Ctrl+F5`（CDN 通常几分钟内过期）。
 
-## 5. 更新操作
+## 6. 更新操作
 
-### 5.1 更换演示视频与封面
+### 6.1 更换演示视频与封面
 
 1. 压缩为新片（要求 H.264 + AAC、`+faststart`，否则浏览器要下完整个文件才出画）：
 
@@ -109,24 +117,24 @@ push 到 main 且改动 website/**
 4. 两页 `index.html` / `en/index.html` 中封面 `<img>` 的 `width` / `height` 与 `alt` 同步更新。
 5. 本地验证：起静态服务点开封面能播放（`readyState=4`、`duration` 正确、可拖动进度条）。
 
-### 5.2 更换首屏产品截图
+### 6.2 更换首屏产品截图
 
 - 覆盖 `website/assets/product-hero.png`（保持约 2178×1340、宽高比与页面 `width/height` 属性一致）。
 - 两页首屏 `<img>` 的 `alt` 同步；`og:image` 指向同一路径，无需改。
 - 这是 LCP 图：保持 `rel="preload"` 与 `fetchpriority="high"`，不要改成 lazy。
 
-### 5.3 修改文案 / 页面结构
+### 6.3 修改文案 / 页面结构
 
 - 中英两页**结构同构**，改一处要同步改另一处，避免内容漂移。
 - 改完检查站内链接与锚点（导航、页内 `#id`、相对路径）。
 - 样式变量（颜色、字号、间距）集中在 `style.css` 的 `:root`，保持纯灰度，不引入色相。
 
-### 5.4 本地预览
+### 6.4 本地预览
 
 - 直接打开 `website/index.html`（相对路径可用）；或 `npx serve website` 后访问 `/` 与 `/en/`。
 - 视频走相对路径，本地静态服务下同样能点开播放。
 
-## 6. 变更记录与约定
+## 7. 变更记录与约定
 
 - 2026-11-05：宣传页维护说明写入 README（中英，提交 `9ff9d89`）。
 - 2026-11-22：演示视频换为《TDSF宣传视频2》压缩版 + 新封面（PR #62，18.1MB，`+faststart`）。

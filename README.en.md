@@ -239,6 +239,7 @@ src-tauri/
   tauri.*.conf.json release / dev / per-platform configuration
 scripts/            build and data-generation scripts; probe/ holds the real-window gates
 website/            promo page (deployed to GitHub Pages; source/asset index in website/README.md)
+site/               brand site (source for tdsf.hengwork.cn; mint theme, auto zh/en)
 assets/             logo sources and the README screenshot banner
 .github/workflows/  CI (frontend / Python / Rust on three platforms) · release · Pages
 ```

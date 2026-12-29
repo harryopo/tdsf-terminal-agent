@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="TDSF Terminal Agent">
+  <!-- TDSF Terminal Agent — 品牌标记「一体化窗格 Stacked Panes」
+       两个错位的终端窗格 + 提示符 >_；主色光标块使用薄荷 #5FE3C0 -->
+  <defs>
+    <linearGradient id="tdsf-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2f37" />
+      <stop offset="1" stop-color="#12151a" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="115" fill="url(#tdsf-bg)" />
+  <rect x="6" y="6" width="500" height="500" rx="110" fill="none" stroke="#F5F1E6" stroke-opacity="0.10" stroke-width="3" />
+  <rect x="122" y="112" width="268" height="268" rx="46" fill="none" stroke="#F5F1E6" stroke-opacity="0.40" stroke-width="28" />
+  <rect x="172" y="160" width="268" height="268" rx="46" fill="#1E2229" stroke="#F5F1E6" stroke-width="28" />
+  <circle cx="214" cy="206" r="9" fill="#F5F1E6" fill-opacity="0.55" />
+  <circle cx="240" cy="206" r="9" fill="#F5F1E6" fill-opacity="0.55" />
+  <circle cx="266" cy="206" r="9" fill="#F5F1E6" fill-opacity="0.55" />
+  <path d="M226 286 L282 330 L226 374" fill="none" stroke="#F5F1E6" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="300" y="352" width="74" height="36" rx="18" fill="#5FE3C0" />
+</svg>
