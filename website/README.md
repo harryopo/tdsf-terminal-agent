@@ -13,6 +13,7 @@
 | 英文首页 | `website/en/index.html` |
 | 样式（设计变量、布局、响应式） | `website/style.css` |
 | 交互（导航高亮、移动端菜单、滚动渐显、视频点击播放、首次访问自动选语言） | `website/script.js` |
+| **平台卡（Windows / macOS / Linux）** | 两页 `#start` 区块顶部（`.platform-cards`，2026-12-29 同步品牌卡） |
 | **首屏产品截图** | `website/assets/product-hero.png` |
 | **演示视频 / 视频封面** | `website/assets/video/demo.mp4`、`website/assets/video/poster.png` |
 | Logo / favicon | `website/assets/logo.svg` |
@@ -34,7 +35,7 @@ website/
 ├── index.html                中文首页（默认 /）
 ├── en/
 │   └── index.html            英文首页（/en/，相对路径用 ../）
-├── style.css                 两页共用样式（纯灰度设计系统）
+├── style.css                 两页共用样式（灰度设计系统 + 平台卡薄荷强调）
 ├── script.js                 两页共用脚本
 ├── README.md                 本索引
 └── assets/
@@ -60,7 +61,7 @@ website/
 | `assets/qq-group.png` | 社区 QQ 群二维码 | 1080×1080，约 823KB | 两页 `#community` 区块（144×144）；根 `README.md` / `README.en.md` 社区段落（168×168） | 同名替换二维码图 |
 | `assets/video/demo.mp4` | 演示视频（点击封面后加载） | 1280×720@30fps，H.264 High CRF25 + AAC 128k，2:54.83，约 18.1MB，`+faststart` | 两页 `#demo` 的 `<video><source>`；根 README「观看高清原片」链接指向线上此文件 | 见 §6.1 |
 | `assets/video/poster.png` | 演示视频封面 | 1280×720，约 507KB | 两页 `<video poster>` 与封面按钮 `<img>` | 见 §6.1（随视频一起换） |
-| `assets/logo.svg` | 品牌 logo / favicon | 矢量，约 1KB | 两页导航、页脚、`<link rel="icon">` | 同名替换 |
+| `assets/logo.svg` | 品牌 logo / favicon（Terminal Pane 单窗格 + 薄荷光标） | 矢量，约 1.3KB | 两页导航、页脚、`<link rel="icon">` | 同名替换 |
 | `assets/video/.gitkeep` | 保留空目录 | 0 字节 | — | 不要删 |
 
 补充：
@@ -127,7 +128,7 @@ push 到 main 且改动 website/**
 
 - 中英两页**结构同构**，改一处要同步改另一处，避免内容漂移。
 - 改完检查站内链接与锚点（导航、页内 `#id`、相对路径）。
-- 样式变量（颜色、字号、间距）集中在 `style.css` 的 `:root`，保持纯灰度，不引入色相。
+- 样式变量（颜色、字号、间距）集中在 `style.css` 的 `:root`；页面保持灰度，唯一色相是平台卡的薄荷强调 `#5FE3C0`（`--mint`）。
 
 ### 6.4 本地预览
 
@@ -139,5 +140,6 @@ push 到 main 且改动 website/**
 - 2026-11-05：宣传页维护说明写入 README（中英，提交 `9ff9d89`）。
 - 2026-11-22：演示视频换为《TDSF宣传视频2》压缩版 + 新封面（PR #62，18.1MB，`+faststart`）。
 - 2026-12-17：官网加入 RC3 下载、QQ 交流群与商务合作入口（`assets/qq-group.png`）。
+- 2026-12-29：Logo 换为 Terminal Pane 单窗格（米白/灰/薄荷）；`#start` 区块同步三张平台卡（Windows 安装包 / macOS·Linux 从源码运行），标题改为「下载与运行 / Download and run」。
 - 更多历史改动见 `git log -- website/`。
 - 提交规范：`feat(site): …` / `docs(site): …`；一次只改网站相关文件，不混入源码改动。

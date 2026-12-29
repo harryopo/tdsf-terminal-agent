@@ -1,6 +1,7 @@
 /* ============================================================================
    TDSF Terminal Agent — promo site
-   Direction: cinema-grayscale. No hue. Big type, hairlines, product-first.
+   Direction: cinema-grayscale with one mint accent on the platform cards. Big type,
+   hairlines, product-first.
    ========================================================================== */
 
 :root {
@@ -28,6 +29,8 @@
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
   --line-heavy: rgba(255, 255, 255, 0.26);
+  --mint: #5fe3c0;
+  --on-mint: #04140f;
 
   --font: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
@@ -878,4 +881,32 @@ table.spec code { font-size: 0.92em; color: var(--fg-dim); }
   .marquee-track { font-size: 10.5px; letter-spacing: 0.16em; gap: 28px; padding-left: 28px; }
   .marquee-track span { gap: 28px; }
   .play { width: 64px; height: 64px; }
+}
+
+/* ---------------------------------------------------- platform cards --- */
+/* 2026-12-29 品牌同步：与品牌站 / README 同一套平台卡（Windows 薄荷高亮，macOS / Linux 深色） */
+.platform-cards {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  max-width: 880px; margin: 0 auto var(--s-12);
+}
+.platform-card {
+  display: flex; align-items: center; gap: 16px; text-align: left;
+  padding: 17px 20px; border-radius: 16px;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg);
+  transition: border-color 0.18s var(--ease), transform 0.18s var(--ease);
+}
+.platform-card:hover { border-color: var(--line-heavy); transform: translateY(-1px); }
+.platform-card.primary {
+  background: var(--mint); color: var(--on-mint); border-color: transparent;
+  box-shadow: 0 18px 40px -12px rgba(95, 227, 192, 0.16);
+}
+.platform-card .pc-icon { width: 28px; height: 40px; flex: none; display: grid; place-items: center; color: inherit; }
+.platform-card .pc-icon svg { width: 26px; height: 26px; display: block; fill: currentColor; }
+.platform-card .pc-title { display: block; font-size: 17px; font-weight: 650; line-height: 1.15; letter-spacing: -0.01em; }
+.platform-card .pc-sub { display: block; font-size: 12px; color: var(--fg-mute); margin-top: 4px; line-height: 1.35; }
+.platform-card.primary .pc-sub { color: inherit; opacity: 0.68; }
+
+@media (max-width: 780px) {
+  .platform-cards { grid-template-columns: 1fr; max-width: 420px; }
+  .platform-card { padding: 15px 16px; }
 }
