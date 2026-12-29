@@ -9,9 +9,9 @@
 The visible AI terminal · Visible execution · Trusted approvals · Observable sessions · One integrated workspace
 
 <p>
-  <a href="https://github.com/harryopo/tdsf-terminal-agent/releases"><img src="assets/readme/platform-windows.svg" width="240" height="74" alt="Windows 10 &amp; 11 · Installer (x64)" /></a>
-  <a href="https://github.com/harryopo/tdsf-terminal-agent"><img src="assets/readme/platform-macos.svg" width="240" height="74" alt="macOS · From source" /></a>
-  <a href="https://github.com/harryopo/tdsf-terminal-agent"><img src="assets/readme/platform-linux.svg" width="240" height="74" alt="Linux · From source" /></a>
+  <a href="https://github.com/harryopo/tdsf-terminal-agent/releases"><img src="assets/readme/platform-windows.svg" width="252" height="80" alt="Windows — 10 &amp; 11, installer (x64)" /></a>
+  <a href="https://github.com/harryopo/tdsf-terminal-agent"><img src="assets/readme/platform-macos.svg" width="252" height="80" alt="macOS — From source" /></a>
+  <a href="https://github.com/harryopo/tdsf-terminal-agent"><img src="assets/readme/platform-linux.svg" width="252" height="80" alt="Linux — From source" /></a>
 </p>
 
 [Documentation](#development) · [Releases](https://github.com/harryopo/tdsf-terminal-agent/releases) · [GitHub](https://github.com/harryopo/tdsf-terminal-agent) · [Community](#community-and-partnerships) · [Demo](#demo-video)

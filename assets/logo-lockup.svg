@@ -1,15 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 160" role="img" aria-label="TDSF Terminal Agent">
-  <!-- 横向锁定版：Stacked Panes 标记 + 字标（2026-12-29 品牌）；自带深色底，浅色/深色主题都可用 -->
+  <!-- 横向锁定版：终端窗格标记 + 字标；自带深色底，浅色/深色主题都可用 -->
   <rect width="760" height="160" rx="28" fill="#081018" />
   <svg x="20" y="24" width="112" height="112" viewBox="0 0 512 512" aria-hidden="true">
-    <defs><linearGradient id="lockup-mark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f37"/><stop offset="1" stop-color="#12151a"/></linearGradient></defs>
+    <defs><linearGradient id="lockup-mark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f343c"/><stop offset="1" stop-color="#14171c"/></linearGradient></defs>
     <rect width="512" height="512" rx="115" fill="url(#lockup-mark)" />
     <rect x="6" y="6" width="500" height="500" rx="110" fill="none" stroke="#F5F1E6" stroke-opacity="0.10" stroke-width="3" />
-    <rect x="122" y="112" width="268" height="268" rx="46" fill="none" stroke="#F5F1E6" stroke-opacity="0.40" stroke-width="28" />
-    <rect x="172" y="160" width="268" height="268" rx="46" fill="#1E2229" stroke="#F5F1E6" stroke-width="28" />
-    <circle cx="214" cy="206" r="9" fill="#F5F1E6" fill-opacity="0.55" /><circle cx="240" cy="206" r="9" fill="#F5F1E6" fill-opacity="0.55" /><circle cx="266" cy="206" r="9" fill="#F5F1E6" fill-opacity="0.55" />
-    <path d="M226 286 L282 330 L226 374" fill="none" stroke="#F5F1E6" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
-    <rect x="300" y="352" width="74" height="36" rx="18" fill="#5FE3C0" />
+    <rect x="116" y="118" width="280" height="276" rx="46" fill="#1E2229" stroke="#F5F1E6" stroke-width="30" />
+    <circle cx="166" cy="178" r="10" fill="#F5F1E6" fill-opacity="0.65" /><circle cx="196" cy="178" r="10" fill="#F5F1E6" fill-opacity="0.65" /><circle cx="226" cy="178" r="10" fill="#F5F1E6" fill-opacity="0.65" />
+    <path d="M196 244 L260 294 L196 344" fill="none" stroke="#F5F1E6" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="286" y="320" width="72" height="36" rx="18" fill="#5FE3C0" />
   </svg>
   <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
     <text x="156" y="90" font-size="58" font-weight="700" letter-spacing="-2.5" fill="#F5F1E6">TDSF</text>
