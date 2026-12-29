@@ -1,6 +1,6 @@
 # TDSF 品牌官网（tdsf.hengwork.cn）
 
-面向自有服务器部署的静态品牌首页：**Cursor Mint 主题** + **Stacked Panes「一体化窗格」标识**，
+面向自有服务器部署的静态品牌首页：**Terminal Pane 终端窗格标识 + Cursor Mint 主题**，
 按用户系统语言自动选择英文 / 中文。
 
 ## 目录
@@ -11,7 +11,7 @@ site/
 ├── styles.css        品牌设计系统（墨黑 #081018 / 薄荷 #5FE3C0 / 暖纸 #F3EEE1）
 ├── app.js            语言切换、meta/alt 更新、演示视频点击播放
 ├── assets/
-│   └── logo.svg      Stacked Panes 标识（薄荷光标块）
+│   └── logo.svg      Terminal Pane 终端窗格标识（薄荷光标块）
 └── README.md         本文件
 ```
 

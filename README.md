@@ -9,9 +9,9 @@
 看得见的 AI 终端 · 执行可见 · 审批可信 · 会话可观测 · 一体化工作区
 
 <p>
-  <a href="https://github.com/harryopo/tdsf-terminal-agent/releases"><img src="assets/readme/platform-windows.svg" width="240" height="74" alt="Windows 10 &amp; 11 · Installer (x64)" /></a>
-  <a href="https://github.com/harryopo/tdsf-terminal-agent"><img src="assets/readme/platform-macos.svg" width="240" height="74" alt="macOS · From source" /></a>
-  <a href="https://github.com/harryopo/tdsf-terminal-agent"><img src="assets/readme/platform-linux.svg" width="240" height="74" alt="Linux · From source" /></a>
+  <a href="https://github.com/harryopo/tdsf-terminal-agent/releases"><img src="assets/readme/platform-windows.svg" width="252" height="80" alt="Windows — 10 &amp; 11, installer (x64)" /></a>
+  <a href="https://github.com/harryopo/tdsf-terminal-agent"><img src="assets/readme/platform-macos.svg" width="252" height="80" alt="macOS — From source" /></a>
+  <a href="https://github.com/harryopo/tdsf-terminal-agent"><img src="assets/readme/platform-linux.svg" width="252" height="80" alt="Linux — From source" /></a>
 </p>
 
 [文档](#开发指南) · [发布](https://github.com/harryopo/tdsf-terminal-agent/releases) · [GitHub](https://github.com/harryopo/tdsf-terminal-agent) · [社区](#社区与合作) · [实机演示](#实机演示)

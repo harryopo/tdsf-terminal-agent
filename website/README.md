@@ -18,7 +18,7 @@
 | Logo / favicon | `website/assets/logo.svg` |
 | QQ 交流群二维码 | `website/assets/qq-group.png` |
 | 部署配置 | `.github/workflows/pages.yml` |
-| 新版品牌站（薄荷主题 + Stacked Panes，tdsf.hengwork.cn 部署源） | `site/`（见 `site/README.md`） |
+| 新版品牌站（薄荷主题 + Terminal Pane 终端窗格，tdsf.hengwork.cn 部署源） | `site/`（见 `site/README.md`） |
 | 设计方向与历史记录 | `docs/updates/`、README 的「宣传页维护」小节 |
 
 快速查某个资源被谁引用：
