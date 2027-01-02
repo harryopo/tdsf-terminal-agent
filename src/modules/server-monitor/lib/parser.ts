@@ -29,7 +29,8 @@ import type {
  */
 export function splitSections(output: string): Map<string, string> {
   const sections = new Map<string, string>();
-  const parts = output.split(/===([A-Za-z_]\w*)===/);
+  // echo 标记结束后必定换行。ps 可能列出采集脚本本身，带引号的标记属于进程参数。
+  const parts = output.split(/===([A-Za-z_]\w*)===(?=\r?\n|$)/);
   // split 带一个捕获组 → [前缀, 段名1, 段体1, 段名2, 段体2, …]
   for (let i = 1; i < parts.length; i += 2) {
     sections.set(parts[i], parts[i + 1]);

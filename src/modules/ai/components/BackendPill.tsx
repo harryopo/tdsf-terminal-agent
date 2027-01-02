@@ -120,9 +120,8 @@ function deriveDisplay(status: BackendStatus | null): DisplayState {
       label: "Strands",
       pulse: false,
       tooltipTitle: "Strands 引擎已激活",
-      tooltipDetail: status.llm_configured
-        ? buildDetail(status)
-        : ["LLM 未配置", buildDetail(status)].filter(Boolean).join(" · "),
+      // 启动时的密钥快照无法反映会话选型或本地模型。当前配置由旁边的模型选择器展示。
+      tooltipDetail: buildDetail(status),
     };
   }
 

@@ -550,15 +550,32 @@ pub fn run() {
                         "[single-instance] '{label}' 还在窗口表里但取不到句柄，忽略这次启动"
                     ),
                 },
-                SecondLaunch::Open(target) => match app.try_state::<LaunchTargets>() {
-                    Some(state) => match open_main_window(app, state.inner(), target) {
-                        Ok(new_label) => log::info!(
-                            "[single-instance] second launch opened window '{new_label}'"
-                        ),
-                        Err(e) => log::error!("[single-instance] {e}"),
-                    },
-                    None => log::error!("[single-instance] LaunchTargets 未就绪，丢弃 argv {argv:?}"),
-                },
+                SecondLaunch::Open(target) => {
+                    let app = app.clone();
+                    let open = move || {
+                        // Windows sends the second launch via synchronous WM_COPYDATA.
+                        // Never wait on WebView2 in that callback. Serialize label
+                        // allocation through build, without locking the launch data.
+                        #[cfg(target_os = "windows")]
+                        static OPEN: Mutex<()> = Mutex::new(());
+                        #[cfg(target_os = "windows")]
+                        let Ok(_guard) = OPEN.lock() else {
+                            log::error!("[single-instance] window creation lock poisoned");
+                            return;
+                        };
+                        let Some(state) = app.try_state::<LaunchTargets>() else {
+                            log::error!("[single-instance] LaunchTargets 未就绪");
+                            return;
+                        };
+                        if let Err(e) = open_main_window(&app, state.inner(), target) {
+                            log::error!("[single-instance] {e}");
+                        }
+                    };
+                    #[cfg(target_os = "windows")]
+                    tauri::async_runtime::spawn_blocking(open);
+                    #[cfg(not(target_os = "windows"))]
+                    open();
+                }
             }
         }));
     }

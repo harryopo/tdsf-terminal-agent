@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { BackendPill } from "./BackendPill";
@@ -25,6 +25,18 @@ describe("BackendPill", () => {
     vi.mocked(subscribe).mockResolvedValue(() => {});
   });
   afterEach(() => vi.clearAllMocks());
+
+  it("does not infer the current model from the backend startup snapshot", async () => {
+    vi.mocked(invokeRpc).mockResolvedValue(status({
+      backend_activated: true, strands_available: true, uptime_seconds: 42,
+    }));
+    render(<TooltipProvider><BackendPill /></TooltipProvider>);
+    await screen.findByText("Strands");
+    fireEvent.focus(screen.getByTestId("backend-pill"));
+    const tooltip = await screen.findByRole("tooltip");
+    expect(tooltip.textContent).toContain("已运行 42s");
+    expect(tooltip.textContent).not.toContain("LLM 未配置");
+  });
 
   it("shows Unavailable when health reports fallback", async () => {
     vi.mocked(invokeRpc).mockResolvedValue(

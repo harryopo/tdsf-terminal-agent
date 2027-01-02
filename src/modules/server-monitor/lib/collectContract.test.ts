@@ -30,6 +30,8 @@ const CASES = [
 
 describe.each(CASES)('$label 的分节契约', ({ label, cmd, parts }) => {
   const names = parts.map(([name]) => name);
+  // 从命令中的 echo 提取实际输出行，不能直接把 shell 源码当成采集结果。
+  const output = Array.from(cmd.matchAll(/echo "(===\w+===)"/g), m => m[1] + '\n').join('');
 
   it('命令里为每个声明的段名都 echo 了标记', () => {
     for (const name of names) {
@@ -42,18 +44,27 @@ describe.each(CASES)('$label 的分节契约', ({ label, cmd, parts }) => {
   });
 
   it('干净输出能切出全部段', () => {
-    const sections = splitSections(cmd);
+    const sections = splitSections(output);
     expect(names.every((n) => sections.has(n))).toBe(true);
   });
 
   it(`横幅粘在首个标记前（${label}）仍然切得出全部段`, () => {
-    const sections = splitSections(`${BANNER}${cmd}`);
+    const sections = splitSections(`${BANNER}${output}`);
     const missing = names.filter((n) => !sections.has(n));
     expect(missing).toEqual([]);
   });
 
   it('横幅末尾带换行时同样切得出全部段', () => {
-    const sections = splitSections(`${BANNER}\n${cmd}`);
+    const sections = splitSections(`${BANNER}\n${output}`);
     expect(names.every((n) => sections.has(n))).toBe(true);
   });
+});
+
+it('keeps real samples when ps lists the collector command including its markers', () => {
+  const proc = 'root 123 bash -c ' + COLLECT_CMD;
+  const output = 'banner===STAT===\r\ncpu 1 2 3\r\n===MEM===\r\nMem: 100 42\r\n===PROC===\r\n' + proc;
+  const sections = splitSections(output);
+  expect(sections.get('STAT')?.trim()).toBe('cpu 1 2 3');
+  expect(sections.get('MEM')?.trim()).toBe('Mem: 100 42');
+  expect(sections.get('PROC')?.trim()).toBe(proc);
 });

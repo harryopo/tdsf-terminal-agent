@@ -52,7 +52,7 @@ const READONLY_EXT = [
 ];
 const DIFF_THEME = EditorView.theme({
   "&.cm-merge-b .cm-changedText, .cm-changedText": {
-    background: "rgba(110, 200, 120, 0.20) !important",
+    background: "color-mix(in srgb, var(--mint) 20%, transparent) !important",
     borderRadius: "3px",
     padding: "0 1px",
   },
@@ -62,7 +62,7 @@ const DIFF_THEME = EditorView.theme({
     padding: "0 1px",
   },
   "&.cm-merge-b .cm-changedLine, .cm-changedLine, .cm-inlineChangedLine": {
-    backgroundColor: "rgba(110, 200, 120, 0.05) !important",
+    backgroundColor: "color-mix(in srgb, var(--mint) 5%, transparent) !important",
   },
   ".cm-deletedChunk": {
     backgroundColor: "rgba(220, 90, 90, 0.05) !important",
@@ -70,7 +70,7 @@ const DIFF_THEME = EditorView.theme({
     paddingBottom: "1px",
   },
   "&.cm-merge-b .cm-changedLineGutter, .cm-changedLineGutter": {
-    background: "rgba(110, 200, 120, 0.55) !important",
+    background: "color-mix(in srgb, var(--mint) 55%, transparent) !important",
   },
   ".cm-deletedLineGutter, &.cm-merge-a .cm-changedLineGutter": {
     background: "rgba(220, 90, 90, 0.5) !important",
