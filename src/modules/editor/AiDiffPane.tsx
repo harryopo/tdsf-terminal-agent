@@ -66,7 +66,7 @@ const DIFF_THEME = EditorView.theme({
   //   backgroundColor: "#ef4444",
   // },
   ".cm-changedText": {
-    background: "#88ff881a !important",
+    background: "color-mix(in srgb, var(--mint) 12%, transparent) !important",
   },
 });
 

@@ -12,6 +12,16 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+    /* S2 的 #5FE3C0 沿用薄荷色相，状态色随明暗主题调整。 */
+    --color-emerald-300: var(--mint-bright);
+    --color-emerald-400: var(--mint-bright);
+    --color-emerald-500: var(--mint);
+    --color-emerald-600: var(--mint-strong);
+    --color-emerald-700: var(--mint-strong);
+    --color-teal-400: var(--mint-bright);
+    --color-teal-500: var(--mint);
+    --color-teal-600: var(--mint-strong);
+    --color-lime-400: var(--mint-bright);
     --font-heading: var(--font-sans);
     --font-sans: 'Inter Variable', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
     /* mono 栈必须带中文兜底——否则等宽元素里的中文回退宋体（衬线体），
@@ -64,6 +74,9 @@
 /* TDSF: 中性灰色 fallback（简约大气，tdsf-default 主题加载前生效）
  * 与 tdsf-default.ts 主题保持一致，避免首屏闪烁 */
 :root {
+    --mint-bright: #14735e;
+    --mint: #11705a;
+    --mint-strong: #095c49;
     --background: #ffffff;
     --foreground: #1a1a1a;
     --card: #fafafa;
@@ -109,6 +122,9 @@
 
 /* TDSF: 中性灰 dark mode fallback */
 .dark {
+    --mint-bright: #58cfb1;
+    --mint: #39ba99;
+    --mint-strong: #38b294;
     --background: #1a1a1a;
     --foreground: #e4e4e4;
     --card: #1f1f1f;

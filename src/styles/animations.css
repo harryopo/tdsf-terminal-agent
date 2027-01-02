@@ -41,9 +41,9 @@
 
 /* done: 翠绿闪烁 (一次性) */
 @keyframes mood-flash {
-  0%   { box-shadow: 0 0 0 0   rgba(16, 185, 129, 0);    }
-  30%  { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0.4);  }
-  100% { box-shadow: 0 0 0 0   rgba(16, 185, 129, 0);    }
+  0%   { box-shadow: 0 0 0 0   transparent;    }
+  30%  { box-shadow: 0 0 0 12px color-mix(in srgb, var(--mint) 40%, transparent);  }
+  100% { box-shadow: 0 0 0 0   transparent;    }
 }
 
 /* error: 红色摇晃 */

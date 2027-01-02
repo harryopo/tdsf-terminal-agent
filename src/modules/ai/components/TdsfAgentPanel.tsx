@@ -100,8 +100,8 @@ const MOOD_FACE: Record<string, string> = {
 
 const MOOD_COLOR: Record<string, string> = {
   idle: "var(--color-muted-foreground, #6b7280)",
-  thinking: "var(--color-primary, #10b981)",
-  streaming: "var(--color-primary, #10b981)",
+  thinking: "var(--mint)",
+  streaming: "var(--mint)",
   "awaiting-approval": "var(--color-warning, #f59e0b)",
   error: "var(--color-error, #ef4444)",
 };
@@ -458,8 +458,8 @@ function Body({
           className="rounded px-1.5 py-0.5 font-mono font-medium"
           style={{
             background:
-              "color-mix(in srgb, var(--color-primary, #10b981) 15%, transparent)",
-            color: "var(--color-primary, #10b981)",
+              "color-mix(in srgb, var(--mint) 15%, transparent)",
+            color: "var(--mint)",
             fontSize: "10px",
           }}
           data-testid="tdsf-agent-mode-badge"
@@ -506,7 +506,7 @@ function Body({
           className="inline-block size-1.5 rounded-full"
           style={{
             background: isAgentBusy
-              ? "var(--color-primary, #10b981)"
+              ? "var(--mint)"
               : "var(--color-muted-foreground, #6b7280)",
             animation: isAgentBusy ? "pulse 1.4s ease-in-out infinite" : "none",
           }}
@@ -562,7 +562,7 @@ function Body({
             <span
               className="font-mono"
               style={{
-                color: "var(--color-primary, #10b981)",
+                color: "var(--mint)",
                 fontSize: "12px",
               }}
             >
@@ -613,15 +613,15 @@ function Body({
           style={{ fontSize: "10px" }}
         >
           <span>
-            <span style={{ color: "var(--color-primary, #10b981)" }}>@</span>{" "}
+            <span style={{ color: "var(--mint)" }}>@</span>{" "}
             文件
           </span>
           <span>
-            <span style={{ color: "var(--color-primary, #10b981)" }}>#</span>{" "}
+            <span style={{ color: "var(--mint)" }}>#</span>{" "}
             知识库
           </span>
           <span>
-            <span style={{ color: "var(--color-primary, #10b981)" }}>/</span>{" "}
+            <span style={{ color: "var(--mint)" }}>/</span>{" "}
             命令
           </span>
           <div className="flex-1" />
@@ -642,7 +642,7 @@ function Body({
             <span>终端执行</span>
           </button>
           <span>
-            <span style={{ color: "var(--color-primary, #10b981)" }}>↵</span>{" "}
+            <span style={{ color: "var(--mint)" }}>↵</span>{" "}
             发送
           </span>
         </div>
@@ -800,7 +800,7 @@ function EmptyState({ agentLabel }: { agentLabel: string }) {
       <div
         className="font-mono"
         style={{
-          color: "var(--color-primary, #10b981)",
+          color: "var(--mint)",
           fontSize: "28px",
           letterSpacing: "1px",
         }}

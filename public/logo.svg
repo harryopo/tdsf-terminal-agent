@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- TDSF Terminal Agent logo v8: 深灰圆角底 + 米白 >_ 终端箭头光标
-       （v7 定稿配色：底 #3A3A3A，前景米白 #F5F1E6；2026-08-30 用户钦定恢复灰白版） -->
-  <rect width="512" height="512" rx="115" fill="#3A3A3A"/>
-  <path d="M148 172 L272 256 L148 340" fill="none" stroke="#F5F1E6" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="296" y="318" width="116" height="38" rx="19" fill="#F5F1E6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="440" viewBox="0 0 440 440" role="img" aria-label="TDSF Terminal Agent">
+  <title>TDSF Terminal Agent — S2 dark rounded tile</title>
+  <!-- TDSF S2 (11K): ink tile + cream TD ligature + mint >.
+       Artwork: user-provided TDSF_S2_Logo_Design_Handoff (2026-12-31); path is a contour reconstruction of the approved S2 board.
+       Palette: #F5F1E6 / #0B0E12 / #5FE3C0. Flat fills only; no filters, gradients, or external references. -->
+  <rect id="tile" x="8" y="8" width="424" height="424" rx="80" fill="#0B0E12"/>
+  <g id="monogram" fill="#F5F1E6"><path id="td" d="M 104 82 L 313 82 Q 326 82 334 95 L 393 188 Q 405 207 394 226 L 334 333 Q 326 346 313 346 L 174 346 Q 157 346 163 331 L 182 296 Q 187 287 199 287 L 286 287 Q 294 287 299 277 L 335 214 Q 339 207 334 199 L 300 150 Q 295 142 287 142 L 213 142 Q 207 142 204 149 L 136 333 Q 132 346 121 343 Q 116 341 111 334 L 97 313 Q 90 303 92 294 L 136 148 Q 139 142 133 142 L 75 142 Q 56 142 63 124 L 80 95 Q 89 82 104 82 Z"/></g>
+  <g id="terminal" fill="#5FE3C0"><path id="chevron" d="M 253 172 Q 243 164 234 173 Q 225 182 235 193 L 260 214 L 235 237 Q 225 247 234 256 Q 243 265 253 256 L 286 228 Q 302 215 288 202 Z"/></g>
 </svg>

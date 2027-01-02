@@ -7,7 +7,7 @@ export function explorerGitTextClass(code: GitStatusCode): string {
       return "text-amber-200/85";
     case "A":
     case "U":
-      return "text-[#73C991]/90";
+      return "text-emerald-500/90";
     case "R":
       return "text-sky-300/85";
     case "D":

@@ -187,7 +187,7 @@ export const SHORTCUTS: Shortcut[] = [
     id: "pane.splitSshDown",
     label: "向下分屏（备选键）",
     group: "Panes",
-    defaultBindings: [{ [MOD_PROP]: true, shift: true, key: "v" }],
+    defaultBindings: IS_MAC ? [{ meta: true, shift: true, key: "v" }] : [],
   },
   {
     id: "pane.focusNext",
